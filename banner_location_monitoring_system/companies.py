@@ -88,6 +88,37 @@ COMPANIES = [
         "scraper_type": "Browser (Cloudflare)", "id_field": "Store ID", "min_locations": 40,
         "needs_browser": True,
     },
+    {
+        "key": "pet_paradise", "company_name": "Pet Paradise",
+        "module": "petparadise", "website_url": "https://www.petparadise.com",
+        "locator_url": "https://www.petparadise.com/locations",
+        "scraper_type": "HTML", "id_field": "Store Page", "min_locations": 40,
+    },
+    {
+        "key": "pet_food_express", "company_name": "Pet Food Express",
+        "module": "petfood", "website_url": "https://www.petfood.express",
+        "locator_url": "https://www.petfood.express/stores/",
+        "scraper_type": "Browser (JS API)", "id_field": "Store Number", "min_locations": 45,
+        "needs_browser": True,
+    },
+    {
+        "key": "pet_evolution", "company_name": "Pet Evolution",
+        "module": "petevolution", "website_url": "https://www.petevolution.com",
+        "locator_url": "https://www.petevolution.com/pet-store-locations/",
+        "scraper_type": "HTML", "id_field": "Store Page", "min_locations": 15,
+    },
+    {
+        "key": "pet_depot", "company_name": "Pet Depot",
+        "module": "petdepot", "website_url": "https://petdepot.net",
+        "locator_url": "https://petdepot.net/locations",
+        "scraper_type": "JSON (JS bundle)", "id_field": "Store Slug", "min_locations": 8,
+    },
+    {
+        "key": "pet_club", "company_name": "Pet Club",
+        "module": "petclub", "website_url": "https://www.petclubstores.com",
+        "locator_url": "https://www.petclubstores.com/locations-1",
+        "scraper_type": "HTML", "id_field": "Store Page", "min_locations": 6,
+    },
 ]
 
 # Default monitoring cadence written to blms_companies.scrape_frequency.
