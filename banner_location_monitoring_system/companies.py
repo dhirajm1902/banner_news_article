@@ -119,6 +119,39 @@ COMPANIES = [
         "locator_url": "https://www.petclubstores.com/locations-1",
         "scraper_type": "HTML", "id_field": "Store Page", "min_locations": 6,
     },
+    {
+        "key": "pete_and_macs", "company_name": "Pete & Mac's",
+        "module": "Pete", "website_url": "https://petemac.com",
+        "locator_url": "https://petemac.com/contact-us/",
+        "scraper_type": "HTML (sitemap)", "id_field": "Store Page", "min_locations": 5,
+    },
+    {
+        "key": "pets_barn", "company_name": "Pet's Barn",
+        "module": "petbarn", "website_url": "https://petsbarn.com",
+        "locator_url": "https://petsbarn.com/store-locations/",
+        "scraper_type": "Browser (JS API)", "id_field": "Store Number", "min_locations": 20,
+        "needs_browser": True,
+    },
+    {
+        "key": "petco", "company_name": "Petco",
+        "module": "petco", "website_url": "https://www.petco.com",
+        "locator_url": "https://stores.petco.com/",
+        "scraper_type": "JSON-LD (sitemap)", "id_field": "Store ID", "min_locations": 1100,
+    },
+    {
+        "key": "pet_planet", "company_name": "Pet Planet",
+        "module": "petplanet", "website_url": "https://petplanet.ca",
+        "locator_url": "https://petplanet.ca/pages/store-locator",
+        # the site reuses some store IDs for different stores -> use the store page
+        "scraper_type": "JSON (Shopify)", "id_field": "Store Page", "min_locations": 40,
+        "country": "CA",
+    },
+    {
+        "key": "pet_supplies_plus", "company_name": "Pet Supplies Plus",
+        "module": "petsupplies", "website_url": "https://www.petsuppliesplus.com",
+        "locator_url": "https://www.petsuppliesplus.com/store-locator",
+        "scraper_type": "Next.js (sitemap)", "id_field": "Store Number", "min_locations": 650,
+    },
 ]
 
 # Default monitoring cadence written to blms_companies.scrape_frequency.

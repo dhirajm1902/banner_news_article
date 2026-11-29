@@ -18,7 +18,7 @@ Usage
   python monitor.py --local               # offline: JSON file instead of Supabase
   python monitor.py --from-csv            # reuse surya_banner/*_locations.csv (no scraping)
   python monitor.py --dry-run             # scrape + compare, print, write nothing
-  python monitor.py --skip-browser        # skip Cloudflare sites (Hollywood Feed, Mud Bay)
+  python monitor.py --skip-browser        # skip sites needing a browser (needs_browser=True)
   python monitor.py --force               # accept a scrape that failed validation
   python monitor.py --export-only         # just refresh docs/location_monitor.json
 

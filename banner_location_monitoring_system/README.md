@@ -7,7 +7,7 @@ successful scrape. Results show up in the dashboard tab **Banner Location Monito
 
 ```
 surya_banner/*.py ──scrape()──▶ normalize.py ──▶ validate ──▶ compare.py ──▶ Supabase (blms_*)
-   (11 company scrapers)         one schema      blocked/partial   NEW/REMOVED/      └▶ docs/location_monitor.json
+   (21 company scrapers)         one schema      blocked/partial   NEW/REMOVED/      └▶ docs/location_monitor.json
                                                  scrape = stop     UPDATED/UNCHANGED      (dashboard fallback)
 ```
 
@@ -72,7 +72,7 @@ python monitor.py --company dogtopia   # one company (repeatable)
 python monitor.py --dry-run            # scrape + compare, print changes, write nothing
 python monitor.py --local              # use data/local_state.json instead of Supabase
 python monitor.py --from-csv           # use the existing *_locations.csv instead of scraping
-python monitor.py --skip-browser       # skip Hollywood Feed + Mud Bay (need a real browser)
+python monitor.py --skip-browser       # skip sites that need a browser (Hollywood Feed, Mud Bay, Pet Food Express, Pet's Barn)
 python monitor.py --force              # accept a scrape that failed validation
 python monitor.py --export-only        # just rewrite docs/location_monitor.json
 python test_compare.py                 # run the tests

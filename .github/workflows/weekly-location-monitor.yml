@@ -14,7 +14,7 @@ on:
         required: false
         default: ''
       skip_browser:
-        description: 'Skip Cloudflare sites (Hollywood Feed, Mud Bay)'
+        description: 'Skip browser sites (Hollywood Feed, Mud Bay, Pet Food Express, Pet''s Barn)'
         type: boolean
         default: false
 
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
 
     steps:
       - name: Checkout repository

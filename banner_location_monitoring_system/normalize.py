@@ -24,7 +24,7 @@ COLUMN_MAP = {
     "address": ["Address", "Street"],
     "address2": ["Address 2"],
     "city": ["City"],
-    "state": ["State"],
+    "state": ["State", "Province"],
     "zip_code": ["Zip", "Postal Code"],
     "country": ["Country"],
     "phone": ["Phone"],
