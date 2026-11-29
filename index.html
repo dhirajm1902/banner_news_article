@@ -1666,8 +1666,13 @@
                 </div>
             </div>
 
+            <!-- Team member filter: each member's companies -->
+            <div id="lmAnalystBar" class="mb-6 fade-in hidden">
+                <div class="flex flex-wrap items-center justify-center gap-2" id="lmAnalysts"></div>
+            </div>
+
             <!-- Stats -->
-            <div id="lmStats" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8 fade-in" style="display:none;">
+            <div id="lmStats"class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8 fade-in" style="display:none;">
                 <div class="stats-card rounded-2xl p-5 card-accent-blue">
                     <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">Companies Monitored</p>
                     <p class="text-3xl font-bold text-white" id="lmStatCompanies">0</p>
@@ -4289,7 +4294,12 @@
     };
     const LM_FIELD_LABEL = { store_name:'Name', address:'Address', city:'City', state:'State', zip_code:'ZIP', phone:'Phone', status:'Status', latitude:'Lat', longitude:'Lng', external_store_id:'Store ID' };
 
-    let lm = { loaded:false, source:'', companies:[], runs:[], locations:[], changes:[], latestRunIds:new Set(), companyById:{} };
+    let lm = { loaded:false, source:'', analysts:[], companies:[], runs:[], locations:[], changes:[], latestRunIds:new Set(), companyById:{}, analystById:{} };
+    // Team member filter: 'all' or an analyst_key. Remembered per browser; first
+    // visit opens on the logged-in person's own companies when their email is
+    // registered in blms_analysts.
+    const LM_ANALYST_STORE = 'lmAnalyst';
+    let lmAnalyst = (() => { try { return localStorage.getItem(LM_ANALYST_STORE) || ''; } catch (e) { return ''; } })();
     let lmView = 'dashboard', lmChangeType = 'all', lmLimit = LM_PAGE, lmCsv = { rows:[], cols:[], name:'locations' };
 
     async function lmFetchAll(table, columns, build) {
@@ -4305,7 +4315,9 @@
     }
 
     async function lmLoadSupabase() {
-        const [companies, runs, locations, changes] = await Promise.all([
+        const [analysts, companies, runs, locations, changes] = await Promise.all([
+            // team table is optional (older databases): never let it break the tab
+            lmFetchAll('blms_analysts', 'id,analyst_key,name,is_active').catch(e => { console.warn('blms_analysts:', e.message || e); return []; }),
             lmFetchAll('blms_companies', '*'),
             lmFetchAll('blms_scrape_runs', '*'),
             lmFetchAll('blms_store_locations', LM_LOC_COLS),
@@ -4315,7 +4327,7 @@
         const unchanged = latest.length
             ? await lmFetchAll('blms_location_changes', '*', q => q.eq('change_type', 'UNCHANGED').in('run_id', latest))
             : [];
-        return { companies, runs, locations, changes: changes.concat(unchanged) };
+        return { analysts, companies, runs, locations, changes: changes.concat(unchanged) };
     }
 
     async function lmLoad() {
@@ -4343,10 +4355,14 @@
         }
         lm = {
             loaded: true, source,
+            analysts: (data.analysts || []).filter(a => a.is_active !== false),
             companies: data.companies || [], runs: data.runs || [],
             locations: data.locations || [], changes: data.changes || [],
         };
         lm.companyById = Object.fromEntries(lm.companies.map(c => [c.id, c]));
+        lm.analystById = Object.fromEntries(lm.analysts.map(a => [a.id, a]));
+        if (!lmAnalyst) lmAnalyst = await lmMyAnalyst(source) || 'all';
+        if (lmAnalyst !== 'all' && !lm.analysts.some(a => a.analyst_key === lmAnalyst)) lmAnalyst = 'all';
         lm.latestRunIds = new Set(lm.companies.map(c => c.last_successful_run_id).filter(Boolean));
         lm.runs.sort((a, b) => b.id - a.id);
         // The JSON export slims UNCHANGED rows - fill store details from the location
@@ -4356,18 +4372,99 @@
             if (l && !c.store_name) ['store_name','address','city','state','zip_code'].forEach(k => { c[k] = l[k]; });
         });
 
-        const sel = document.getElementById('lmCompany');
-        const cur = sel.value;
-        sel.innerHTML = '<option value="all">All Companies</option>' + [...lm.companies]
-            .sort((a, b) => a.company_name.localeCompare(b.company_name))
-            .map(c => `<option value="${c.id}">${escapeHtml(c.company_name)}</option>`).join('');
-        if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+        lmFillCompanySelect();
 
         const lastRun = lm.runs.find(r => r.status === 'completed');
         document.getElementById('lmSource').textContent = source === 'supabase' ? 'Supabase (live)' : 'docs/location_monitor.json (fallback)';
         document.getElementById('lmLastRun').textContent = lastRun ? lmDate(lastRun.completed_at || lastRun.started_at, true) : '—';
         document.getElementById('lmFooter').classList.remove('hidden');
         lmRender();
+    }
+
+    // ── team members ──
+    async function lmMyAnalyst(source) {
+        // Ask the database which member the logged-in email belongs to. Emails are
+        // never sent to the browser; the function answers for this one email only.
+        if (source !== 'supabase' || typeof _currentUserEmail === 'undefined' || !_currentUserEmail) return '';
+        try {
+            const { data, error } = await lmClient().rpc('blms_analyst_for_email', { p_email: _currentUserEmail });
+            return error ? '' : (data || '');
+        } catch (e) { return ''; }
+    }
+    function lmAnalystKeyOfCompany(c) { return ((c && lm.analystById[c.analyst_id]) || {}).analyst_key || ''; }
+    function lmAnalystName(companyId) {
+        const a = lm.analystById[(lm.companyById[companyId] || {}).analyst_id];
+        return a ? a.name : '—';
+    }
+    function lmCompaniesOf(key) {
+        return lm.companies.filter(c => key === 'all' || lmAnalystKeyOfCompany(c) === key);
+    }
+    function lmSetAnalyst(key) {
+        lmAnalyst = key; lmLimit = LM_PAGE;
+        try { localStorage.setItem(LM_ANALYST_STORE, key); } catch (e) {}
+        lmFillCompanySelect();
+        lmRender();
+    }
+    function lmFillCompanySelect() {
+        const sel = document.getElementById('lmCompany');
+        const cur = sel.value;
+        sel.innerHTML = '<option value="all">All Companies</option>' + lmCompaniesOf(lmAnalyst)
+            .sort((a, b) => a.company_name.localeCompare(b.company_name))
+            .map(c => `<option value="${c.id}">${escapeHtml(c.company_name)}</option>`).join('');
+        sel.value = [...sel.options].some(o => o.value === cur) ? cur : 'all';
+    }
+    // per-member totals for the buttons and the team overview cards
+    function lmAnalystSummary(key) {
+        const ids = new Set(lmCompaniesOf(key).map(c => c.id));
+        const ch = lm.changes.filter(c => ids.has(c.company_id) && lmInPeriod(c));
+        const n = t => ch.filter(c => c.change_type === t).length;
+        const seen = new Set(); let issues = 0;
+        for (const r of lm.runs) {
+            if (!ids.has(r.company_id) || seen.has(r.company_id)) continue;
+            seen.add(r.company_id);
+            if (r.status !== 'completed' && r.status !== 'running') issues++;
+        }
+        const reviews = lm.changes.filter(c => ids.has(c.company_id) && c.needs_review && c.review_status === 'pending').length;
+        return { companies: ids.size, NEW: n('NEW'), REMOVED: n('REMOVED'), UPDATED: n('UPDATED'), reviews, issues,
+                 active: lm.locations.filter(l => ids.has(l.company_id) && l.is_active).length };
+    }
+    function lmRenderAnalystBar() {
+        const bar = document.getElementById('lmAnalystBar');
+        bar.classList.toggle('hidden', !lm.analysts.length);
+        if (!lm.analysts.length) return;
+        const btn = (key, label, count, attn) => `<button onclick="lmSetAnalyst('${key}')"
+            class="px-4 py-2 rounded-full text-sm font-semibold border transition-all ${lmAnalyst === key ? 'bg-indigo-500/25 text-indigo-100 border-indigo-400/60' : 'text-gray-400 border-white/10 hover:text-gray-200 hover:border-white/20'}">
+            <i class="fas fa-${key === 'all' ? 'users' : 'user'} mr-1.5"></i>${escapeHtml(label)}
+            <span class="opacity-60 font-normal">${count}</span>${attn ? `<span class="ml-1.5 inline-block w-2 h-2 rounded-full bg-violet-400 align-middle" title="${attn} item(s) need attention"></span>` : ''}</button>`;
+        const members = [...lm.analysts].sort((a, b) => a.name.localeCompare(b.name));
+        document.getElementById('lmAnalysts').innerHTML = btn('all', 'All', lm.companies.length, 0) + members.map(a => {
+            const s = lmAnalystSummary(a.analyst_key);
+            return btn(a.analyst_key, a.name, s.companies, s.reviews + s.issues);
+        }).join('');
+    }
+    function lmTeamOverview() {
+        // shown on the Dashboard when "All" is selected: one card per member
+        if (lmAnalyst !== 'all' || !lm.analysts.length) return '';
+        const cards = [...lm.analysts].sort((a, b) => a.name.localeCompare(b.name)).map(a => {
+            const s = lmAnalystSummary(a.analyst_key);
+            const attn = s.reviews + s.issues;
+            return `<div class="glass rounded-2xl p-4 cursor-pointer hover:bg-white/[0.03] border ${attn ? 'border-violet-500/30' : 'border-white/5'}" onclick="lmSetAnalyst('${a.analyst_key}')">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="font-semibold text-gray-100"><i class="fas fa-user mr-1.5 text-indigo-400"></i>${escapeHtml(a.name)}</div>
+                    <div class="text-[11px] text-gray-500">${s.companies} compan${s.companies === 1 ? 'y' : 'ies'}</div>
+                </div>
+                ${s.companies ? `<div class="text-[11px] text-gray-500 mt-1">${s.active.toLocaleString()} active locations</div>
+                <div class="flex flex-wrap gap-3 mt-2 text-sm font-semibold">
+                    <span class="text-emerald-400" title="New">+${s.NEW}</span>
+                    <span class="text-rose-400" title="Removed">−${s.REMOVED}</span>
+                    <span class="text-amber-400" title="Updated">~${s.UPDATED}</span>
+                    ${s.reviews ? `<span class="text-violet-300 text-xs font-normal self-center"><i class="fas fa-flag mr-1"></i>${s.reviews} to review</span>` : ''}
+                    ${s.issues ? `<span class="text-amber-300 text-xs font-normal self-center"><i class="fas fa-triangle-exclamation mr-1"></i>${s.issues} scrape issue${s.issues === 1 ? '' : 's'}</span>` : ''}
+                </div>` : '<div class="text-xs text-gray-600 mt-2">No banners added yet</div>'}
+            </div>`;
+        }).join('');
+        return `<div class="mb-6"><h3 class="text-sm font-semibold text-gray-300 mb-3"><i class="fas fa-users mr-2 text-indigo-400"></i>Team overview</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div></div>`;
     }
 
     function lmSwitchView(view) {
@@ -4401,7 +4498,8 @@
     }
     function lmCompanyFilter(r) {
         const c = document.getElementById('lmCompany').value;
-        return c === 'all' || String(r.company_id) === c;
+        if (c !== 'all' && String(r.company_id) !== c) return false;
+        return lmAnalyst === 'all' || lmAnalystKeyOfCompany(lm.companyById[r.company_id]) === lmAnalyst;
     }
     function lmInPeriod(c) {
         const p = document.getElementById('lmPeriod').value;
@@ -4469,6 +4567,7 @@
         const isChangeView = ['dashboard','new','removed','updated'].includes(lmView);
         document.getElementById('lmPeriod').classList.toggle('hidden', !isChangeView);
         document.getElementById('lmLocStatus').classList.toggle('hidden', lmView !== 'locations');
+        lmRenderAnalystBar();
         lmRenderStats();
         const el = document.getElementById('lmContent');
         const views = { dashboard: lmViewDashboard, companies: lmViewCompanies, locations: lmViewLocations,
@@ -4527,7 +4626,7 @@
         const more = rows.length > lmLimit ? `<div class="text-center py-3 border-t border-white/5"><button onclick="lmMore()" class="text-xs text-indigo-300">Show more (${rows.length - lmLimit} remaining)</button></div>` : '';
         const isLatest = document.getElementById('lmPeriod').value === 'latest';
         const hint = lmChangeType === 'all' ? '<span class="text-[11px] text-gray-600">UNCHANGED hidden in “All” — use the chip to see them</span>' : '';
-        return `
+        return `${lmTeamOverview()}
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <div class="xl:col-span-2 glass rounded-2xl overflow-hidden">
                 <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -4540,11 +4639,11 @@
             </div>
             <div class="glass rounded-2xl overflow-hidden">
                 <div class="px-4 py-3 text-sm font-semibold text-gray-200"><i class="fas fa-building mr-2 text-indigo-400"></i>By company</div>
-                ${lmCompanySummaryRows().map(s => `
+                ${lmCompanySummaryRows().filter(s => lmCompanyFilter({ company_id: s.id })).map(s => `
                 <div class="px-4 py-2.5 border-t border-white/5 flex items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.02]" onclick="document.getElementById('lmCompany').value='${s.id}';lmRender()">
                     <div class="min-w-0">
                         <div class="text-sm text-gray-200 truncate">${escapeHtml(s.name)}</div>
-                        <div class="text-[11px] text-gray-500">${s.active} active · ${lmDate(s.lastSuccess)}</div>
+                        <div class="text-[11px] text-gray-500">${lmAnalyst === 'all' && lm.analysts.length ? escapeHtml(lmAnalystName(s.id)) + ' · ' : ''}${s.active} active · ${lmDate(s.lastSuccess)}</div>
                     </div>
                     <div class="flex gap-1 text-[11px] font-semibold">
                         <span class="text-emerald-400" title="New">+${s.NEW}</span>
@@ -4573,12 +4672,13 @@
         const term = lmTerm();
         const rows = lmCompanySummaryRows().filter(s => lmCompanyFilter({ company_id: s.id })
             && (!term || s.name.toLowerCase().includes(term) || (s.company.website_url || '').toLowerCase().includes(term)));
-        lmCsv = { rows: rows.map(s => ({ company: s.name, website_url: s.company.website_url, locator_url: s.company.locator_url, scraper_type: s.company.scraper_type,
+        lmCsv = { rows: rows.map(s => ({ company: s.name, analyst: lmAnalystName(s.id), website_url: s.company.website_url, locator_url: s.company.locator_url, scraper_type: s.company.scraper_type,
             scrape_frequency: s.company.scrape_frequency, is_active: s.company.is_active, active_locations: s.active, total_locations: s.total,
             last_scraped_at: s.company.last_scraped_at, last_run_status: s.runStatus, last_success_at: s.lastSuccess })),
-            name: 'companies', cols: ['company','website_url','locator_url','scraper_type','scrape_frequency','is_active','active_locations','total_locations','last_scraped_at','last_run_status','last_success_at'] };
+            name: 'companies', cols: ['company','analyst','website_url','locator_url','scraper_type','scrape_frequency','is_active','active_locations','total_locations','last_scraped_at','last_run_status','last_success_at'] };
         const html = rows.map(s => `<tr>
             <td class="px-3 py-3"><div class="font-semibold text-gray-200">${highlight(s.name, term)}</div>${s.company.is_active ? '' : '<span class="text-[10px] text-gray-500 uppercase">paused</span>'}</td>
+            <td class="px-3 py-3 text-xs text-gray-300 whitespace-nowrap">${escapeHtml(lmAnalystName(s.id))}</td>
             <td class="px-3 py-3 text-xs"><a class="text-blue-300 hover:underline" href="${escapeHtml(s.company.locator_url || s.company.website_url || '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml((s.company.website_url || '').replace(/^https?:\/\/(www\.)?/, ''))}</a></td>
             <td class="px-3 py-3 text-xs text-gray-400">${escapeHtml(s.company.scraper_type || '—')}</td>
             <td class="px-3 py-3 text-xs text-gray-400 capitalize">${escapeHtml(s.company.scrape_frequency || '—')}</td>
@@ -4587,7 +4687,7 @@
             <td class="px-3 py-3">${s.runStatus ? lmBadge(s.runStatus, LM_RUN_STYLE[s.runStatus] || '') : '—'}</td>
             <td class="px-3 py-3 text-xs whitespace-nowrap"><span class="text-emerald-400">+${s.NEW}</span> <span class="text-rose-400">−${s.REMOVED}</span> <span class="text-amber-400">~${s.UPDATED}</span></td>
         </tr>`).join('');
-        return lmTable(['Company','Website','Scraper','Frequency','Active / Total','Last Scrape','Last Status','Changes (period)'], html, rows.length);
+        return lmTable(['Company','Analyst','Website','Scraper','Frequency','Active / Total','Last Scrape','Last Status','Changes (period)'], html, rows.length);
     }
 
     function lmViewLocations() {

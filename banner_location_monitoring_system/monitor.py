@@ -3,7 +3,7 @@
 monitor.py - Banner Location Monitoring System orchestrator.
 
 For every active company:
-  1. run its scraper (surya_banner/<module>.py -> scrape())
+  1. run its scraper (<analyst>_banner/<module>.py -> scrape())
   2. normalize + validate the result
        - empty / too small / big unexplained drop  -> run marked INCOMPLETE,
          nothing saved, nothing removed (no false removals from a blocked site)
@@ -15,8 +15,9 @@ For every active company:
 Usage
   python monitor.py                       # all active companies -> Supabase
   python monitor.py --company dogtopia    # one company (repeatable)
+  python monitor.py --analyst surya       # one team member's companies (repeatable)
   python monitor.py --local               # offline: JSON file instead of Supabase
-  python monitor.py --from-csv            # reuse surya_banner/*_locations.csv (no scraping)
+  python monitor.py --from-csv            # reuse <analyst>_banner/*_locations.csv (no scraping)
   python monitor.py --dry-run             # scrape + compare, print, write nothing
   python monitor.py --skip-browser        # skip sites needing a browser (needs_browser=True)
   python monitor.py --force               # accept a scrape that failed validation
@@ -41,13 +42,12 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from companies import COMPANIES, DEFAULT_FREQUENCY  # noqa: E402
+from companies import ANALYSTS, COMPANIES, DEFAULT_FREQUENCY, analyst_dir  # noqa: E402
 from compare import Change, compare, summarize  # noqa: E402
 from normalize import normalize_frame  # noqa: E402
-from storage import (T_CHANGES, T_COMPANIES, T_LOCATIONS, T_RUNS, T_SNAPSHOTS,  # noqa: E402
+from storage import (T_ANALYSTS, T_CHANGES, T_COMPANIES, T_LOCATIONS, T_RUNS, T_SNAPSHOTS,  # noqa: E402
                      LocalStore, SupabaseStore, now_iso)
 
-SCRAPER_DIR = HERE / "surya_banner"
 LOCAL_DB = HERE / "data" / "local_state.json"
 EXPORT_PATH = HERE.parent / "docs" / "location_monitor.json"
 
@@ -76,17 +76,18 @@ def in_dir(path: Path):
         os.chdir(old)
 
 
-def load_scraper(module: str):
-    path = SCRAPER_DIR / f"{module}.py"
-    spec = importlib.util.spec_from_file_location(f"surya_banner_{module}", path)
+def load_scraper(folder: Path, module: str):
+    path = folder / f"{module}.py"
+    spec = importlib.util.spec_from_file_location(f"{folder.name}_{module}", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
 def run_scraper(cfg: dict, from_csv: bool) -> pd.DataFrame:
-    with in_dir(SCRAPER_DIR):  # scrapers use relative paths (CSV, browser profile)
-        mod = load_scraper(cfg["module"])
+    folder = analyst_dir(cfg["analyst"])
+    with in_dir(folder):  # scrapers use relative paths (CSV, browser profile)
+        mod = load_scraper(folder, cfg["module"])
         if from_csv:
             return pd.read_csv(mod.OUTPUT_CSV, dtype=str, encoding="utf-8-sig").fillna("")
         df = mod.scrape()
@@ -116,16 +117,34 @@ def validate(records: list[dict], previous: list[dict], cfg: dict) -> list[str]:
 # --------------------------------------------------------------------------- #
 # Persistence
 # --------------------------------------------------------------------------- #
+def sync_analysts(store) -> dict[str, int]:
+    """Make sure every team member exists in blms_analysts; returns key -> id.
+    Name comes from the code; email/is_active are owned by the database."""
+    existing = {a["analyst_key"]: a for a in store.select(T_ANALYSTS)}
+    ids = {}
+    for key, name in ANALYSTS.items():
+        row = existing.get(key)
+        if row is None:
+            row = store.insert(T_ANALYSTS, [{"analyst_key": key, "name": name,
+                                             "is_active": True, "created_at": now_iso()}])[0]
+        elif row.get("name") != name:
+            store.update(T_ANALYSTS, row["id"], {"name": name})
+        ids[key] = row["id"]
+    return ids
+
+
 def sync_companies(store) -> list[dict]:
-    """Insert registry entries missing from blms_companies, refresh metadata.
-    is_active is owned by the database so it can be toggled without code."""
+    """Insert registry entries missing from blms_companies, refresh metadata
+    (including the owning team member). is_active is owned by the database so
+    it can be toggled without code."""
+    analyst_ids = sync_analysts(store)
     existing = {c["company_key"]: c for c in store.select(T_COMPANIES)}
     out = []
     for cfg in COMPANIES:
         meta = {
             "company_name": cfg["company_name"], "website_url": cfg["website_url"],
             "locator_url": cfg["locator_url"], "scraper_module": cfg["module"],
-            "scraper_type": cfg["scraper_type"],
+            "scraper_type": cfg["scraper_type"], "analyst_id": analyst_ids[cfg["analyst"]],
         }
         row = existing.get(cfg["key"])
         if row is None:
@@ -218,7 +237,7 @@ def apply_changes(store, company_id: int, run_id: int, changes: list[Change],
 def process_company(store, company: dict, args) -> dict:
     cfg, cid = company["cfg"], company["id"]
     label = cfg["company_name"]
-    print(f"\n=== {label} ({cfg['module']}.py) ===")
+    print(f"\n=== {label} ({cfg['analyst']}_banner/{cfg['module']}.py) ===")
     t0 = time.time()
 
     run_id = None
@@ -288,6 +307,9 @@ def process_company(store, company: dict, args) -> dict:
 def export_dashboard(store, path: Path) -> None:
     """Static JSON copy of the tables for the dashboard fallback."""
     companies = store.select(T_COMPANIES)
+    # names only - team emails stay in the database, not in this public file
+    analysts = [{k: a.get(k) for k in ("id", "analyst_key", "name", "is_active")}
+                for a in store.select(T_ANALYSTS)]
     runs = sorted(store.select(T_RUNS), key=lambda r: r["id"], reverse=True)[:500]
     locations = [{k: v for k, v in r.items() if k not in ("raw_data", "address_key", "name_key")}
                  for r in store.select(T_LOCATIONS)]
@@ -301,7 +323,7 @@ def export_dashboard(store, path: Path) -> None:
     def compact(rows):  # drop empty values - keeps the file small
         return [{k: v for k, v in r.items() if v not in (None, "", [], {})} for r in rows]
 
-    payload = {"last_updated": now_iso(), "companies": companies, "runs": compact(runs),
+    payload = {"last_updated": now_iso(), "analysts": analysts, "companies": companies, "runs": compact(runs),
                "locations": compact(locations), "changes": compact(changes)}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, default=str, separators=(",", ":")), encoding="utf-8")
@@ -312,6 +334,8 @@ def export_dashboard(store, path: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--company", action="append", help="company key (repeatable); default all active")
+    ap.add_argument("--analyst", action="append", choices=sorted(ANALYSTS),
+                    help="only this team member's companies (repeatable)")
     ap.add_argument("--local", action="store_true", help=f"use {LOCAL_DB.name} instead of Supabase")
     ap.add_argument("--from-csv", action="store_true", help="read existing *_locations.csv, don't scrape")
     ap.add_argument("--dry-run", action="store_true", help="compare and print only, write nothing")
@@ -339,6 +363,8 @@ def main() -> int:
         companies = [c for c in companies if c["company_key"] in args.company]
     else:
         companies = [c for c in companies if c.get("is_active")]
+    if args.analyst:
+        companies = [c for c in companies if c["cfg"]["analyst"] in args.analyst]
     if args.skip_browser:
         companies = [c for c in companies if not c["cfg"].get("needs_browser")]
 

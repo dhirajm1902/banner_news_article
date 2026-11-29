@@ -6,8 +6,8 @@ successful scrape. Results show up in the dashboard tab **Banner Location Monito
 (`index.html`).
 
 ```
-surya_banner/*.py ──scrape()──▶ normalize.py ──▶ validate ──▶ compare.py ──▶ Supabase (blms_*)
-   (21 company scrapers)         one schema      blocked/partial   NEW/REMOVED/      └▶ docs/location_monitor.json
+<analyst>_banner/*.py ─scrape()─▶ normalize.py ──▶ validate ──▶ compare.py ──▶ Supabase (blms_*)
+   (one folder per member)       one schema      blocked/partial   NEW/REMOVED/      └▶ docs/location_monitor.json
                                                  scrape = stop     UPDATED/UNCHANGED      (dashboard fallback)
 ```
 
@@ -15,8 +15,9 @@ surya_banner/*.py ──scrape()──▶ normalize.py ──▶ validate ──
 
 | File | Role |
 |------|------|
-| `surya_banner/*.py` | One scraper per company. Each has `scrape() -> DataFrame` (used by the monitor) and `main()` (writes its own CSV, as before). |
-| `companies.py` | Registry: company name, scraper module, store-ID column, minimum expected locations. |
+| `<analyst>_banner/*.py` | One folder per team member (`surya_banner/`, `komal_banner/`, ...). One scraper per company, each with `scrape() -> DataFrame` (used by the monitor) and `main()` (writes its own CSV). |
+| `<analyst>_banner/banners.py` | That member's company list: name, scraper module, store-ID column, minimum expected locations. |
+| `companies.py` | Team list (`ANALYSTS`) and the loader that collects every member's `banners.py`. |
 | `normalize.py` | Maps every scraper's columns to one schema; normalizes state, ZIP, phone, status, and address (`North Main Street` = `N Main St`). |
 | `compare.py` | Comparison engine. Pure Python, no DB. |
 | `storage.py` | `SupabaseStore` (production) and `LocalStore` (JSON file, offline testing). |
@@ -53,7 +54,7 @@ Hours and amenities are kept in `raw_data` but not compared, because they change
 3. GitHub → repo Settings → Secrets and variables → Actions: add
    `BLMS_SUPABASE_URL` (Project URL) and `BLMS_SUPABASE_KEY` (service_role key).
 4. In `index.html`, set `LM_SUPA_URL` and `LM_SUPA_ANON` (anon key only - never service_role).
-5. Optional, to get changes on the very first live run: seed the baseline from the CSVs in `surya_banner/`:
+5. Optional, to get changes on the very first live run: seed the baseline from the CSVs in the `<analyst>_banner/` folders:
    ```powershell
    $env:BLMS_SUPABASE_URL="..."; $env:BLMS_SUPABASE_KEY="..."
    python banner_location_monitoring_system/monitor.py --from-csv
@@ -69,6 +70,7 @@ To enable Confirm/Reject buttons, run the OPTIONAL block at the end of `schema.s
 ```powershell
 python monitor.py                      # all active companies -> Supabase
 python monitor.py --company dogtopia   # one company (repeatable)
+python monitor.py --analyst komal      # one team member's companies (repeatable)
 python monitor.py --dry-run            # scrape + compare, print changes, write nothing
 python monitor.py --local              # use data/local_state.json instead of Supabase
 python monitor.py --from-csv           # use the existing *_locations.csv instead of scraping
@@ -80,14 +82,32 @@ python test_compare.py                 # run the tests
 
 ## Adding a company
 
-1. Put a scraper in `surya_banner/` with a `scrape()` function that returns a DataFrame.
+Work only in your own folder (`<your name>_banner/`):
+
+1. Put the scraper there with a `scrape()` function that returns a DataFrame.
    Use the usual column names: `Store ID`, `Store Name`, `Address`, `City`, `State`, `Zip`, `Phone`, `Latitude`, `Longitude`, `Status`, `Store Page`.
    Other names are mapped in `normalize.COLUMN_MAP`.
-2. Add one entry to `companies.py`, with `id_field` and `min_locations` set.
+2. Add one entry to your `banners.py`, with `id_field` and `min_locations` set. The `key` must be unique across the whole team.
+3. Load the starting snapshot once: `python monitor.py --from-csv --company <key>`.
+
+The folder decides the owner: everything in `komal_banner/` shows under **Komal** on the dashboard.
 
 To pause a company without changing code, set `is_active = false` in `blms_companies`.
 
+## Team members
+
+- `companies.py` → `ANALYSTS` lists every member (key = folder prefix, display name). The monitor keeps
+  `blms_analysts` in sync and sets `blms_companies.analyst_id` from the folder on every run.
+- Emails live only in Supabase (`blms_analysts.email`, edit in Table Editor), never in this repo. The dashboard
+  cannot read them; it calls `blms_analyst_for_email()` to find out which member the logged-in user is.
+- New member: add them to `ANALYSTS`, create `<key>_banner/banners.py` (copy an empty one), and set their email in Supabase.
+
 ## Dashboard tab
+
+A row of team-member buttons (All, Surya, Komal, ...) filters every view to that member's companies. Each
+person lands on their own companies the first time (matched by login email); the choice is remembered per browser.
+With **All** selected, the Dashboard shows a card per member with their new / removed / updated counts and anything
+waiting for review.
 
 The tab has these views: Dashboard (stat cards, change feed, per-company summary), Companies, All Locations,
 New, Removed, Updated (previous → current values per field), Scrape History and Manual Review.

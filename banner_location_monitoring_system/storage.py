@@ -20,7 +20,8 @@ T_RUNS = "blms_scrape_runs"
 T_LOCATIONS = "blms_store_locations"
 T_SNAPSHOTS = "blms_location_snapshots"
 T_CHANGES = "blms_location_changes"
-ALL_TABLES = [T_COMPANIES, T_RUNS, T_LOCATIONS, T_SNAPSHOTS, T_CHANGES]
+T_ANALYSTS = "blms_analysts"
+ALL_TABLES = [T_ANALYSTS, T_COMPANIES, T_RUNS, T_LOCATIONS, T_SNAPSHOTS, T_CHANGES]
 
 CHUNK = 500
 PAGE = 1000
@@ -82,6 +83,9 @@ class LocalStore:
         else:
             self.db = {t: [] for t in ALL_TABLES}
             self.db["_seq"] = {t: 0 for t in ALL_TABLES}
+        for t in ALL_TABLES:  # older local files predate some tables
+            self.db.setdefault(t, [])
+            self.db["_seq"].setdefault(t, 0)
 
     def select(self, table: str, **eq) -> list[dict]:
         return [dict(r) for r in self.db[table] if all(r.get(k) == v for k, v in eq.items())]

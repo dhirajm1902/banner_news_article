@@ -152,15 +152,6 @@ BEGIN
   END LOOP;
 END $$;
 
--- Newer Supabase projects don't auto-grant table access to API roles.
--- Dashboard (anon) may only SELECT; monitor.py (service_role) may write.
-GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
-GRANT SELECT ON blms_companies, blms_scrape_runs, blms_store_locations,
-                blms_location_snapshots, blms_location_changes TO anon, authenticated;
-GRANT ALL ON blms_companies, blms_scrape_runs, blms_store_locations,
-             blms_location_snapshots, blms_location_changes TO service_role;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
-
 -- ── OPTIONAL: Confirm / Reject buttons in the dashboard's Manual Review ──
 -- Off by default: with the anon key, ANYONE holding the page's key could
 -- change review status. To enable, run the block below AND set

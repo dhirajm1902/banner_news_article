@@ -34,7 +34,7 @@ pip install pandas feedparser python-dateutil supabase selenium requests beautif
 | `warn.py` | State WARN Act portals | 5,000+ lines; state-specific handlers |
 | `ct_scoop_scraper.py` | CT Scoop | Regional announcements |
 | `community_impact_scraper.py` | communityimpact.com/business/ | Uses Patchright (Cloudflare bot-check, same as Costco in `company_website_comingsoon.py`); per-metro-city article listings |
-| `banner_location_monitoring_system/` | Company store locators | Weekly snapshot + change detection (NEW/REMOVED/UPDATED/UNCHANGED); see its README.md |
+| `banner_location_monitoring_system/` | Company store locators | Weekly snapshot + change detection (NEW/REMOVED/UPDATED/UNCHANGED); one folder per team member (`<analyst>_banner/` with scrapers + `banners.py`), owner shown in the dashboard; see its README.md |
 
 ### Extraction Pipeline (Claude-Assisted)
 1. **`daily_news_prepare.py`** — Batches ~50 articles, writes `newsbatch_N.txt` files with a structured Claude prompt asking for a markdown extraction table.
