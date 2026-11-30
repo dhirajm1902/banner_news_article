@@ -1661,6 +1661,7 @@
                     <button class="sub-tab-btn" data-view="new" onclick="lmSwitchView('new')"><i class="fas fa-circle-plus mr-1"></i> New</button>
                     <button class="sub-tab-btn" data-view="removed" onclick="lmSwitchView('removed')"><i class="fas fa-circle-minus mr-1"></i> Removed</button>
                     <button class="sub-tab-btn" data-view="updated" onclick="lmSwitchView('updated')"><i class="fas fa-pen-to-square mr-1"></i> Updated</button>
+                    <button class="sub-tab-btn" data-view="timeline" onclick="lmSwitchView('timeline')"><i class="fas fa-chart-column mr-1"></i> Change Timeline</button>
                     <button class="sub-tab-btn" data-view="history" onclick="lmSwitchView('history')"><i class="fas fa-clock-rotate-left mr-1"></i> Scrape History</button>
                     <button class="sub-tab-btn" data-view="review" onclick="lmSwitchView('review')"><i class="fas fa-user-check mr-1"></i> Manual Review<span id="lmReviewBadge" class="hidden ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/30 text-violet-200"></span></button>
                 </div>
@@ -4469,6 +4470,8 @@
 
     function lmSwitchView(view) {
         lmView = view; lmLimit = LM_PAGE;
+        const per = document.getElementById('lmPeriod');
+        if (view === 'timeline' && per.value === 'latest') per.value = 'all';
         document.querySelectorAll('#lmSubTabs .sub-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
         if (lm.loaded) lmRender();
     }
@@ -4552,7 +4555,10 @@
                 ? `https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}`
                 : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
         const btn = 'px-2 py-1 rounded-lg text-xs border whitespace-nowrap transition-colors';
+        const histId = (lm.locById || {})[locId] ? locId : null;
         return `<span class="inline-flex gap-1.5">
+            ${histId != null ? `<button onclick="lmStoreHistory(${histId})" title="Change history of this store"
+                class="${btn} bg-indigo-900/30 text-indigo-300 border-indigo-700/30 hover:bg-indigo-800/50"><i class="fas fa-clock-rotate-left"></i></button>` : ''}
             ${siteUrl ? `<a href="${escapeHtml(siteUrl)}" target="_blank" rel="noopener noreferrer" title="${sitePage ? 'Store page on company website' : 'Company store locator (no per-store page)'}"
                 class="${btn} bg-blue-900/40 text-blue-300 border-blue-700/30 hover:bg-blue-800/60"><i class="fas fa-${sitePage ? 'store' : 'globe'} mr-1"></i>${sitePage ? 'Store page' : 'Locator'}</a>` : ''}
             ${q || mapsUrl ? `<a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Open in Google Maps"
@@ -4564,7 +4570,7 @@
     // ── rendering ──
     function lmRender() {
         if (!lm.loaded) return;
-        const isChangeView = ['dashboard','new','removed','updated'].includes(lmView);
+        const isChangeView = ['dashboard','new','removed','updated','timeline'].includes(lmView);
         document.getElementById('lmPeriod').classList.toggle('hidden', !isChangeView);
         document.getElementById('lmLocStatus').classList.toggle('hidden', lmView !== 'locations');
         lmRenderAnalystBar();
@@ -4572,7 +4578,7 @@
         const el = document.getElementById('lmContent');
         const views = { dashboard: lmViewDashboard, companies: lmViewCompanies, locations: lmViewLocations,
                         new: () => lmViewChanges('NEW'), removed: () => lmViewChanges('REMOVED'),
-                        updated: () => lmViewChanges('UPDATED'), history: lmViewHistory, review: lmViewReview };
+                        updated: () => lmViewChanges('UPDATED'), timeline: lmViewTimeline, history: lmViewHistory, review: lmViewReview };
         el.innerHTML = views[lmView]();
     }
 
@@ -4728,6 +4734,217 @@
         const label = { NEW: 'Address', REMOVED: 'Last Known Address', UPDATED: 'Changed Fields (previous → current)' }[type];
         return lmTable(['Company','Store', label,'City / State / ZIP','Detected','Matched By','Review','Verify'], html, rows.length);
     }
+
+    // ── change timeline: what changed, week by week ──
+    let lmWeek = null;   // selected week (Monday, ms) or null = all weeks
+    // validated for the dark surface: New/Updated stack above the zero line,
+    // Removed sits below it (position, not only color, tells them apart)
+    const LM_TL_COLOR = { NEW: '#10b981', UPDATED: '#d97706', REMOVED: '#f43f5e' };
+    const LM_DAY = 864e5;
+    function lmWeekStart(d) {
+        const x = new Date(d); x.setHours(0, 0, 0, 0);
+        x.setDate(x.getDate() - ((x.getDay() + 6) % 7));   // back to Monday
+        return x.getTime();
+    }
+    function lmWeekLabel(ms, long) {
+        return new Date(ms).toLocaleDateString('en-US', long ? { month:'short', day:'numeric', year:'numeric' } : { month:'short', day:'numeric' });
+    }
+    function lmTimelineData() {
+        const term = lmTerm(), p = document.getElementById('lmPeriod').value;
+        const runs = lm.runs.filter(r => lmCompanyFilter(r) && r.status === 'completed' && r.started_at);
+        const first = runs.reduce((m, r) => Math.min(m, new Date(r.started_at).getTime()), Date.now());
+        const end = lmWeekStart(Date.now());
+        let start = lmWeekStart(['all', 'latest'].includes(p) ? first : Math.max(first, Date.now() - Number(p) * LM_DAY));
+        start = Math.max(start, end - 51 * 7 * LM_DAY);    // at most 52 weeks on the chart
+        const weeks = [];
+        for (let w = start; w <= end; w = lmWeekStart(w + 8 * LM_DAY))
+            weeks.push({ start: w, NEW: 0, UPDATED: 0, REMOVED: 0, runs: 0, companies: new Set(), changes: [] });
+        const at = Object.fromEntries(weeks.map((w, i) => [w.start, w]));
+        lm.changes.forEach(c => {
+            if (c.change_type === 'UNCHANGED' || !lmCompanyFilter(c) || !lmMatchesTerm(c, term)) return;
+            const w = at[lmWeekStart(c.detected_at)];
+            if (w) { w[c.change_type]++; w.changes.push(c); }
+        });
+        runs.forEach(r => { const w = at[lmWeekStart(r.started_at)]; if (w) { w.runs++; w.companies.add(r.company_id); } });
+        if (lmWeek != null && !at[lmWeek]) lmWeek = null;
+        return { weeks, since: first };
+    }
+
+    function lmTimelineChart(weeks) {
+        const W = 1100, H = 230, L = 40, R = 8, T = 14, B = 26, plotW = W - L - R, plotH = H - T - B;
+        const up = Math.max(0, ...weeks.map(w => w.NEW + w.UPDATED)), down = Math.max(0, ...weeks.map(w => w.REMOVED));
+        const span = up + down || 1;
+        const y0 = T + (up + down ? plotH * up / span : plotH / 2);
+        const k = plotH / span, band = plotW / weeks.length, bw = Math.max(4, Math.min(34, band * 0.62));
+        // bar with a 4px rounded far end, square on the zero line
+        const bar = (x, y, h, upward) => {
+            if (h <= 0) return '';
+            const rr = Math.min(4, h, bw / 2), x2 = x + bw;
+            return upward
+                ? `M${x},${y + h}V${y + rr}Q${x},${y} ${x + rr},${y}H${x2 - rr}Q${x2},${y} ${x2},${y + rr}V${y + h}Z`
+                : `M${x},${y}V${y + h - rr}Q${x},${y + h} ${x + rr},${y + h}H${x2 - rr}Q${x2},${y + h} ${x2},${y + h - rr}V${y}Z`;
+        };
+        const every = Math.ceil(weeks.length / 8);
+        let g = '';
+        weeks.forEach((w, i) => {
+            const cx = L + band * i + band / 2, x = cx - bw / 2;
+            if (lmWeek === w.start) g += `<rect x="${L + band * i}" y="${T}" width="${band}" height="${plotH}" rx="6" fill="rgba(129,140,248,0.12)"/>`;
+            const hN = w.NEW * k, hU = w.UPDATED * k, hR = w.REMOVED * k, gap = hN && hU ? 2 : 0;
+            if (hN) g += `<path d="${bar(x, y0 - hN, hN, !hU)}" fill="${LM_TL_COLOR.NEW}"/>`;
+            if (hU) g += `<path d="${bar(x, y0 - hN - gap - hU, hU, true)}" fill="${LM_TL_COLOR.UPDATED}"/>`;
+            if (hR) g += `<path d="${bar(x, y0 + 1, hR, false)}" fill="${LM_TL_COLOR.REMOVED}"/>`;
+            if (i % every === 0 || i === weeks.length - 1)
+                g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#64748b">${lmWeekLabel(w.start)}</text>`;
+            // hit target: the whole column, bigger than the bar
+            g += `<rect x="${L + band * i}" y="${T}" width="${band}" height="${plotH}" fill="transparent" style="cursor:pointer"
+                onmousemove="lmTlTip(event,${i})" onmouseleave="lmTlTipHide()" onclick="lmTlPick(${i})"/>`;
+        });
+        const tick = (v, y) => `<text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>
+            <line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="rgba(148,163,184,0.10)"/>`;
+        const axis = (up ? tick('+' + up, T) : '') + (down ? tick('−' + down, T + plotH) : '') + tick('0', y0);
+        const empty = up + down ? '' : `<text x="${L + plotW / 2}" y="${y0 - 10}" text-anchor="middle" font-size="12" fill="#64748b">No changes in this period</text>`;
+        return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Location changes per week">${axis}
+            <line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="rgba(148,163,184,0.45)"/>${g}${empty}</svg>`;
+    }
+    function lmTlTip(ev, i) {
+        const w = lm.tlWeeks[i]; if (!w) return;
+        let tip = document.getElementById('lmTlTip');
+        if (!tip) {
+            tip = document.createElement('div'); tip.id = 'lmTlTip';
+            tip.className = 'fixed z-50 pointer-events-none px-3 py-2 rounded-xl text-xs text-gray-200 border border-white/10 shadow-xl';
+            tip.style.background = 'rgba(15,23,42,0.96)';
+            document.body.appendChild(tip);
+        }
+        const sw = c => `<span class="inline-block w-2.5 h-2.5 rounded-sm mr-1.5 align-middle" style="background:${c}"></span>`;
+        tip.innerHTML = `<div class="font-semibold mb-1">Week of ${lmWeekLabel(w.start, true)}</div>
+            <div>${sw(LM_TL_COLOR.NEW)}New <b class="ml-2">${w.NEW}</b></div>
+            <div>${sw(LM_TL_COLOR.UPDATED)}Updated <b class="ml-2">${w.UPDATED}</b></div>
+            <div>${sw(LM_TL_COLOR.REMOVED)}Removed <b class="ml-2">${w.REMOVED}</b></div>
+            <div class="text-gray-500 mt-1">${w.companies.size} compan${w.companies.size === 1 ? 'y' : 'ies'} scraped · click to filter</div>`;
+        tip.style.display = 'block';
+        const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+        tip.style.left = x + 'px'; tip.style.top = (ev.clientY - tip.offsetHeight - 12) + 'px';
+    }
+    function lmTlTipHide() { const t = document.getElementById('lmTlTip'); if (t) t.style.display = 'none'; }
+    function lmTlPick(i) {
+        const w = lm.tlWeeks[i]; lmTlTipHide();
+        lmWeek = w && lmWeek !== w.start ? w.start : null; lmLimit = LM_PAGE; lmRender();
+    }
+
+    function lmViewTimeline() {
+        const { weeks, since } = lmTimelineData();
+        lm.tlWeeks = weeks;
+        const shown = weeks.filter(w => lmWeek == null || w.start === lmWeek).slice().reverse();
+        const rows = shown.flatMap(w => w.changes);
+        lmCsv = { rows: rows.map(c => ({ ...c, week_of: new Date(lmWeekStart(c.detected_at)).toISOString().slice(0, 10) })),
+                  name: 'change_timeline', cols: ['week_of','change_type','company','store_name','address','city','state','zip_code','changed_fields','previous_values','new_values','detected_at','needs_review','review_reason'] };
+        const tot = t => weeks.reduce((n, w) => n + w[t], 0);
+        const legend = ['NEW', 'UPDATED', 'REMOVED'].map(t => `<span class="inline-flex items-center gap-1.5 text-xs text-gray-400">
+            <span class="w-2.5 h-2.5 rounded-sm" style="background:${LM_TL_COLOR[t]}"></span>${t === 'NEW' ? 'New' : t === 'UPDATED' ? 'Updated' : 'Removed'}
+            <b class="text-gray-200">${tot(t)}</b></span>`).join('');
+        const pick = lmWeek != null ? `<button onclick="lmWeek=null;lmRender()" class="px-3 py-1 rounded-full text-xs font-semibold border bg-indigo-500/25 text-indigo-100 border-indigo-400/60">
+            Week of ${lmWeekLabel(lmWeek, true)} <i class="fas fa-xmark ml-1"></i></button>` : '';
+
+        let budget = lmLimit;   // cap rendered change rows; "Show more" raises it
+        const weekHtml = shown.map(w => {
+            if (!w.changes.length) {
+                if (lmWeek == null && !w.runs) return '';
+                return `<div class="px-4 py-2.5 border-t border-white/5 text-xs text-gray-500"><span class="text-gray-400 font-semibold">Week of ${lmWeekLabel(w.start, true)}</span>
+                    · ${w.runs ? `${w.companies.size} compan${w.companies.size === 1 ? 'y' : 'ies'} scraped — no changes` : 'no scrapes'}</div>`;
+            }
+            const byCo = {};
+            w.changes.forEach(c => (byCo[c.company_id] = byCo[c.company_id] || []).push(c));
+            const order = { NEW: 0, REMOVED: 1, UPDATED: 2 };
+            const coHtml = Object.entries(byCo).sort((a, b) => lmCompanyName(+a[0]).localeCompare(lmCompanyName(+b[0]))).map(([cid, list]) => {
+                list.sort((a, b) => order[a.change_type] - order[b.change_type] || (a.store_name || '').localeCompare(b.store_name || ''));
+                const n = t => list.filter(c => c.change_type === t).length;
+                const items = list.slice(0, Math.max(0, budget)); budget -= items.length;
+                const rest = list.length - items.length;
+                return `<div class="px-4 py-3 border-t border-white/5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div class="text-sm font-semibold text-gray-200">${escapeHtml(lmCompanyName(+cid))}
+                            ${lmAnalyst === 'all' && lm.analysts.length ? `<span class="text-[11px] text-gray-500 font-normal ml-1">${escapeHtml(lmAnalystName(+cid))}</span>` : ''}</div>
+                        <div class="flex gap-2 text-xs font-semibold"><span class="text-emerald-400">+${n('NEW')}</span><span class="text-rose-400">−${n('REMOVED')}</span><span class="text-amber-400">~${n('UPDATED')}</span></div>
+                    </div>
+                    ${items.map(c => `<div class="flex items-start justify-between gap-3 py-1.5 pl-3 border-l-2" style="border-color:${LM_TL_COLOR[c.change_type]}55">
+                        <div class="min-w-0">
+                            <div class="text-sm text-gray-200">${lmBadge(c.change_type, LM_TYPE_STYLE[c.change_type])}
+                                <span class="ml-1.5">${highlight(c.store_name || '—', lmTerm())}</span>
+                                ${c.reappeared ? '<span class="ml-1 text-[10px] text-emerald-400/80 uppercase">reappeared</span>' : ''}
+                                ${c.needs_review ? '<i class="fas fa-flag ml-1 text-violet-400 text-xs" title="' + escapeHtml(c.review_reason || 'Needs review') + '"></i>' : ''}</div>
+                            <div class="text-xs text-gray-500 mt-0.5">${escapeHtml(lmCityState(c))} · ${lmDate(c.detected_at)}</div>
+                            ${c.change_type === 'UPDATED' ? `<div class="mt-1">${lmChangeDetail(c)}</div>` : ''}
+                        </div>
+                        <div class="shrink-0">${lmLocLink(c)}</div>
+                    </div>`).join('')}
+                    ${rest > 0 ? `<button onclick="lmMore()" class="mt-1 text-xs text-indigo-300 hover:text-indigo-200">+${rest} more…</button>` : ''}
+                </div>`;
+            }).join('');
+            return `<div class="border-t border-white/10">
+                <div class="px-4 py-2.5 bg-white/[0.02] flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-sm font-semibold text-indigo-200"><i class="far fa-calendar mr-2 text-indigo-400"></i>Week of ${lmWeekLabel(w.start, true)}</div>
+                    <div class="text-xs text-gray-400"><span class="text-emerald-400 font-semibold">+${w.NEW}</span> new ·
+                        <span class="text-rose-400 font-semibold">−${w.REMOVED}</span> removed · <span class="text-amber-400 font-semibold">~${w.UPDATED}</span> updated
+                        <span class="text-gray-600">· ${w.companies.size} scraped</span></div>
+                </div>${coHtml}</div>`;
+        }).join('');
+
+        return `
+        <div class="glass rounded-2xl p-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <h3 class="text-sm font-semibold text-gray-200"><i class="fas fa-chart-column mr-2 text-indigo-400"></i>Changes per week</h3>
+                <div class="flex flex-wrap items-center gap-4">${legend}${pick}</div>
+            </div>
+            ${lmTimelineChart(weeks)}
+            <div class="text-[11px] text-gray-600 mt-1">New and updated above the line, removed below. Tracking since ${lmDate(since)} — the first scrape of each company is its starting point, so it adds no changes. Hover a week for details, click it to see only that week.</div>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 text-sm font-semibold text-gray-200"><i class="fas fa-timeline mr-2 text-indigo-400"></i>Timeline <span class="text-gray-500 font-normal">(newest first · ${rows.length} change${rows.length === 1 ? '' : 's'})</span></div>
+            ${weekHtml || '<div class="px-4 py-12 text-center text-gray-500 text-sm border-t border-white/5">No scrapes in this period.</div>'}
+        </div>`;
+    }
+
+    // ── one store's full history (opened from any Verify column) ──
+    function lmStoreHistory(locId) {
+        const l = (lm.locById || {})[locId]; if (!l) return;
+        const ev = lm.changes.filter(c => c.location_id === locId && c.change_type !== 'UNCHANGED')
+            .sort((a, b) => (a.detected_at || '').localeCompare(b.detected_at || '') || a.id - b.id);
+        const firstIsNew = ev.length && ev[0].change_type === 'NEW' && !ev[0].reappeared;
+        const step = (color, icon, title, when, body) => `<div class="relative pl-7 pb-4">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white" style="background:${color}"><i class="fas fa-${icon}"></i></span>
+            <div class="text-sm text-gray-200 font-semibold">${title} <span class="text-xs text-gray-500 font-normal ml-1">${when}</span></div>${body || ''}</div>`;
+        const items = [];
+        if (!firstIsNew) items.push(step('#6366f1', 'flag-checkered', 'First seen', lmDate(l.first_seen_at),
+            '<div class="text-xs text-gray-500">Already listed when monitoring of this company started</div>'));
+        ev.forEach(c => {
+            if (c.change_type === 'NEW') items.push(step(LM_TL_COLOR.NEW, 'plus', c.reappeared ? 'Reappeared' : 'New store', lmDate(c.detected_at),
+                `<div class="text-xs text-gray-400">${escapeHtml(c.address || '')}</div>`));
+            else if (c.change_type === 'UPDATED') items.push(step(LM_TL_COLOR.UPDATED, 'pen', 'Updated', lmDate(c.detected_at), `<div class="mt-1">${lmChangeDetail(c)}</div>`));
+            else items.push(step(LM_TL_COLOR.REMOVED, 'minus', 'Removed from the website', lmDate(c.detected_at),
+                c.needs_review ? `<div class="text-xs text-violet-300"><i class="fas fa-flag mr-1"></i>${escapeHtml(c.review_reason || 'Needs review')} · ${escapeHtml(c.review_status || 'pending')}</div>` : ''));
+        });
+        items.push(l.is_active
+            ? step('#334155', 'check', 'Still listed', 'last seen ' + lmDate(l.last_seen_at))
+            : step('#334155', 'store-slash', 'Not listed', 'since ' + lmDate(l.removed_at)));
+        let m = document.getElementById('lmHistModal');
+        if (!m) {
+            m = document.createElement('div'); m.id = 'lmHistModal';
+            m.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60';
+            m.onclick = e => { if (e.target === m) m.remove(); };
+            document.body.appendChild(m);
+        }
+        m.innerHTML = `<div class="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border border-white/10 p-5" style="background:rgba(15,23,42,0.98)">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div><div class="text-xs text-indigo-300">${escapeHtml(lmCompanyName(l.company_id))}</div>
+                    <div class="text-lg font-semibold text-gray-100">${escapeHtml(l.store_name || '—')}</div>
+                    <div class="text-xs text-gray-400">${escapeHtml(l.address || '')}${l.address ? ', ' : ''}${escapeHtml(lmCityState(l))}</div></div>
+                <button onclick="document.getElementById('lmHistModal').remove()" class="text-gray-400 hover:text-gray-200 text-lg" title="Close"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="relative"><div class="absolute left-[9px] top-2 bottom-4 w-px bg-white/10"></div>${items.join('')}</div>
+            <div class="pt-2 border-t border-white/5">${lmVerifyLinks(l, null)}</div>
+        </div>`;
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('lmHistModal'); if (m) m.remove(); } });
 
     function lmViewHistory() {
         const term = lmTerm();

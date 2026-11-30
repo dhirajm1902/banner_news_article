@@ -110,7 +110,10 @@ With **All** selected, the Dashboard shows a card per member with their new / re
 waiting for review.
 
 The tab has these views: Dashboard (stat cards, change feed, per-company summary), Companies, All Locations,
-New, Removed, Updated (previous → current values per field), Scrape History and Manual Review.
+New, Removed, Updated (previous → current values per field), Change Timeline, Scrape History and Manual Review.
+**Change Timeline** is the history view: a weekly chart of new / updated / removed locations (click a week to
+filter) and a week-by-week list grouped by company. The clock button next to any store's Store page / Map links
+opens that store's own history: first seen, every change, removal, and whether it is still listed.
 In Manual Review, analysts can **Confirm** or **Reject** a flagged item. Only the review columns are writable by logged-in users.
 The page reads the `blms_*` tables through the logged-in Supabase session. If they aren't there yet, it reads
 `docs/location_monitor.json` instead.
