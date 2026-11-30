@@ -1,20 +1,36 @@
 name: Weekly Banner Location Monitor
 
-# Scrapes every active company's store locator (banner_location_monitoring_system/),
-# compares with the previous successful scrape and writes NEW / REMOVED / UPDATED /
-# UNCHANGED results to Supabase (blms_* tables) for the dashboard tab.
+# Scrapes store locators (banner_location_monitoring_system/), compares with the
+# previous successful scrape and writes NEW / REMOVED / UPDATED / UNCHANGED results
+# to Supabase (blms_* tables) for the dashboard tab.
+#
+# Runs DAILY, but each company is scraped once a week on its own run_day
+# (see banners.py / `python monitor.py --schedule`), so the load is spread over the
+# week. A failed or incomplete scrape is retried on the next 2 days.
 
 on:
   schedule:
-    - cron: '0 3 * * 1'   # every Monday 03:00 UTC
+    - cron: '0 3 * * *'   # every day 03:00 UTC - only the companies due that day
   workflow_dispatch:
     inputs:
       company:
-        description: 'Only this company key (e.g. dogtopia) - blank = all active'
+        description: 'Only this company key (e.g. dogtopia) - blank = companies due today'
         required: false
         default: ''
+      analyst:
+        description: 'Only this team member''s companies (e.g. moksh) - blank = everyone'
+        required: false
+        default: ''
+      run_all:
+        description: 'Ignore the weekly schedule: run every selected company now (slow)'
+        type: boolean
+        default: false
+      from_csv:
+        description: 'Load the starting snapshot from the committed *_locations.csv (no scraping)'
+        type: boolean
+        default: false
       skip_browser:
-        description: 'Skip browser sites (Hollywood Feed, Mud Bay, Pet Food Express, Pet''s Barn)'
+        description: 'Skip browser sites (Hollywood Feed, Mud Bay, Pet Food Express, Pet''s Barn, Casey''s, Allsup''s)'
         type: boolean
         default: false
 
@@ -28,7 +44,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
 
     steps:
       - name: Checkout repository
@@ -67,9 +83,15 @@ jobs:
           BLMS_TRIGGER: ${{ github.event_name }}
           INPUT_COMPANY: ${{ github.event.inputs.company }}
           INPUT_SKIP_BROWSER: ${{ github.event.inputs.skip_browser }}
+          INPUT_RUN_ALL: ${{ github.event.inputs.run_all }}
+          INPUT_ANALYST: ${{ github.event.inputs.analyst }}
+          INPUT_FROM_CSV: ${{ github.event.inputs.from_csv }}
         run: |
           ARGS=()
-          if [ -n "$INPUT_COMPANY" ]; then ARGS+=(--company "$INPUT_COMPANY"); fi
+          if [ -n "$INPUT_ANALYST" ]; then ARGS+=(--analyst "$INPUT_ANALYST"); fi
+          if [ "$INPUT_FROM_CSV" = "true" ]; then ARGS+=(--from-csv); fi
+          if [ -n "$INPUT_COMPANY" ]; then ARGS+=(--company "$INPUT_COMPANY")
+          elif [ "$INPUT_RUN_ALL" != "true" ] && [ "$INPUT_FROM_CSV" != "true" ]; then ARGS+=(--due); fi
           if [ "$INPUT_SKIP_BROWSER" = "true" ]; then ARGS+=(--skip-browser); fi
           xvfb-run -a python banner_location_monitoring_system/monitor.py "${ARGS[@]}"
 
@@ -79,7 +101,7 @@ jobs:
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add docs/location_monitor.json || true
-          git diff --staged --quiet || git commit -m "Auto-update: Weekly location monitor $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git diff --staged --quiet || git commit -m "Auto-update: Location monitor $(date -u '+%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4 5; do
             git pull --rebase -X theirs origin main && git push origin main && break
             echo "Push attempt $i failed, retrying in 15s..."

@@ -16,6 +16,10 @@ Usage
   python monitor.py                       # all active companies -> Supabase
   python monitor.py --company dogtopia    # one company (repeatable)
   python monitor.py --analyst surya       # one team member's companies (repeatable)
+  python monitor.py --due                 # only companies due today (daily GitHub run):
+                                          #   their run_day, or a retry of a failed /
+                                          #   incomplete scrape within RETRY_DAYS after it
+  python monitor.py --schedule            # print which company runs on which day
   python monitor.py --local               # offline: JSON file instead of Supabase
   python monitor.py --from-csv            # reuse <analyst>_banner/*_locations.csv (no scraping)
   python monitor.py --dry-run             # scrape + compare, print, write nothing
@@ -35,6 +39,7 @@ import sys
 import time
 import traceback
 from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -42,7 +47,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from companies import ANALYSTS, COMPANIES, DEFAULT_FREQUENCY, analyst_dir  # noqa: E402
+from companies import ANALYSTS, COMPANIES, DEFAULT_FREQUENCY, RUN_DAYS, analyst_dir  # noqa: E402
 from compare import Change, compare, summarize  # noqa: E402
 from normalize import normalize_frame  # noqa: E402
 from storage import (T_ANALYSTS, T_CHANGES, T_COMPANIES, T_LOCATIONS, T_RUNS, T_SNAPSHOTS,  # noqa: E402
@@ -53,6 +58,7 @@ EXPORT_PATH = HERE.parent / "docs" / "location_monitor.json"
 
 MAX_DROP = 0.30          # >30% fewer locations than last time -> incomplete
 MIN_COMPLETENESS = 0.80  # share of rows that must have city + state
+RETRY_DAYS = 2           # a failed / incomplete scrape is retried on the next N days
 
 LOCATION_FIELDS = [
     "location_key", "external_store_id", "store_name", "address", "city", "state",
@@ -145,6 +151,7 @@ def sync_companies(store) -> list[dict]:
             "company_name": cfg["company_name"], "website_url": cfg["website_url"],
             "locator_url": cfg["locator_url"], "scraper_module": cfg["module"],
             "scraper_type": cfg["scraper_type"], "analyst_id": analyst_ids[cfg["analyst"]],
+            "scrape_frequency": f"{DEFAULT_FREQUENCY} ({cfg['run_day'].title()})",
         }
         row = existing.get(cfg["key"])
         if row is None:
@@ -229,6 +236,46 @@ def apply_changes(store, company_id: int, run_id: int, changes: list[Change],
         rows = [change_row(ch, run_id, company_id, loc_id_of[id(ch)], ts) for ch in changes]
         if rows:
             store.insert(T_CHANGES, rows)
+
+
+# --------------------------------------------------------------------------- #
+# Schedule
+# --------------------------------------------------------------------------- #
+def _day(ts) -> date | None:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(timezone.utc).date()
+    except ValueError:
+        return None
+
+
+def due_reason(company: dict, today: date) -> str:
+    """'' if the company is not due today, else why it runs."""
+    lag = (today.weekday() - RUN_DAYS.index(company["cfg"]["run_day"])) % 7
+    if lag == 0:
+        return "scheduled"
+    if lag > RETRY_DAYS:
+        return ""
+    scheduled = today - timedelta(days=lag)
+    last_ok = _day(company.get("last_success_at"))
+    if last_ok and last_ok >= scheduled:
+        return ""                      # this week's scrape already succeeded
+    last_try = _day(company.get("last_scraped_at"))
+    if last_try and last_try >= today:
+        return ""                      # already tried today
+    return f"retry ({company['cfg']['run_day']} scrape did not complete)"
+
+
+def print_schedule(companies: list[dict]) -> None:
+    print("Weekly schedule (UTC day the daily GitHub run picks each company up):")
+    for day in RUN_DAYS:
+        todays = [c for c in companies if c["cfg"]["run_day"] == day]
+        print(f"\n  {day.title()}  ({len(todays)} companies)")
+        for c in sorted(todays, key=lambda c: c["cfg"]["key"]):
+            cfg = c["cfg"]
+            flags = " [browser]" if cfg.get("needs_browser") else ""
+            print(f"    {cfg['key']:24} {cfg['analyst']:10} min {cfg.get('min_locations', 1):>6}{flags}")
 
 
 # --------------------------------------------------------------------------- #
@@ -336,6 +383,10 @@ def main() -> int:
     ap.add_argument("--company", action="append", help="company key (repeatable); default all active")
     ap.add_argument("--analyst", action="append", choices=sorted(ANALYSTS),
                     help="only this team member's companies (repeatable)")
+    ap.add_argument("--due", action="store_true",
+                    help="only companies due today (their run_day, or a retry after a failure)")
+    ap.add_argument("--date", help="with --due: pretend today is YYYY-MM-DD (testing)")
+    ap.add_argument("--schedule", action="store_true", help="print the weekly schedule and exit")
     ap.add_argument("--local", action="store_true", help=f"use {LOCAL_DB.name} instead of Supabase")
     ap.add_argument("--from-csv", action="store_true", help="read existing *_locations.csv, don't scrape")
     ap.add_argument("--dry-run", action="store_true", help="compare and print only, write nothing")
@@ -346,6 +397,9 @@ def main() -> int:
     ap.add_argument("--trigger", default=os.environ.get("BLMS_TRIGGER", "manual"))
     args = ap.parse_args()
 
+    if args.schedule:
+        print_schedule([{"cfg": c} for c in COMPANIES])
+        return 0
     store = LocalStore(LOCAL_DB) if args.local else SupabaseStore()
     print(f"Store: {store.name}")
     if args.export_only:
@@ -367,14 +421,31 @@ def main() -> int:
         companies = [c for c in companies if c["cfg"]["analyst"] in args.analyst]
     if args.skip_browser:
         companies = [c for c in companies if not c["cfg"].get("needs_browser")]
+    if args.due:
+        today = date.fromisoformat(args.date) if args.date else datetime.now(timezone.utc).date()
+        reasons = {c["company_key"]: due_reason(c, today) for c in companies}
+        companies = [c for c in companies if reasons[c["company_key"]]]
+        print(f"\n{today:%A %Y-%m-%d}: {len(companies)} companies due")
+        for c in companies:
+            print(f"  {c['company_name']:28} {reasons[c['company_key']]}")
 
-    results = []
-    for company in companies:
+    def run(company):
         try:
-            results.append(process_company(store, company, args))
+            return process_company(store, company, args)
         except Exception as exc:  # noqa: BLE001 - keep going with other companies
             traceback.print_exc()
-            results.append({"company": company["company_name"], "status": "error", "error_message": str(exc)})
+            return {"company": company["company_name"], "status": "error", "error_message": str(exc)}
+
+    results = [run(c) for c in companies]
+
+    # one more try for anything that failed - most failures are a site hiccup
+    if not (args.dry_run or args.from_csv):
+        again = [c for c, r in zip(companies, results) if r["status"] in ("failed", "incomplete", "error")]
+        if again:
+            print(f"\n=== Second attempt for {len(again)} compan{'y' if len(again) == 1 else 'ies'} ===")
+            time.sleep(60)
+            retry = {c["company_key"]: run(c) for c in again}
+            results = [retry.get(c["company_key"], r) for c, r in zip(companies, results)]
 
     if not args.dry_run and not args.no_export:
         export_dashboard(store, EXPORT_PATH)

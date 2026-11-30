@@ -59,7 +59,22 @@ Hours and amenities are kept in `raw_data` but not compared, because they change
    $env:BLMS_SUPABASE_URL="..."; $env:BLMS_SUPABASE_KEY="..."
    python banner_location_monitoring_system/monitor.py --from-csv
    ```
-6. `.github/workflows/weekly-location-monitor.yml` runs every Monday 03:00 UTC (or manually from the Actions tab).
+6. `.github/workflows/weekly-location-monitor.yml` runs every day at 03:00 UTC (or manually from the Actions tab).
+
+## Schedule: one day per company
+
+Every company is scraped **once a week, on its own day** (`run_day` in banners.py: mon ... sun). The workflow runs
+daily and picks up only the companies due that day, so no single run is long and heavy sites (Shell, Circle K,
+Casey's, Petco ...) never run together. A company without `run_day` gets a fixed automatic day.
+
+Fewer failures:
+- a company that fails or comes back incomplete gets a **second attempt** at the end of the same run;
+- if it still hasn't completed, it is **retried on the next 2 days** automatically;
+- sites that block GitHub's servers fall back to the Zyte API (`zyte_fetch.py`, uses `ZYTE_API_KEY`).
+
+`python monitor.py --schedule` prints the plan. When adding a big scraper, put it on a quiet day.
+Manual runs (Actions tab → Run workflow): blank = today's companies; `company` = one company now;
+`analyst` = one member's companies; `run_all` = everything now; `from_csv` = load starting snapshots from the CSVs.
 
 Manual Review is view-only by default (resolve items in Table Editor → `blms_location_changes`).
 To enable Confirm/Reject buttons, run the OPTIONAL block at the end of `schema.sql` and set
@@ -71,10 +86,12 @@ To enable Confirm/Reject buttons, run the OPTIONAL block at the end of `schema.s
 python monitor.py                      # all active companies -> Supabase
 python monitor.py --company dogtopia   # one company (repeatable)
 python monitor.py --analyst komal      # one team member's companies (repeatable)
+python monitor.py --due                # only companies due today (what the daily GitHub run does)
+python monitor.py --schedule           # print which company runs on which day
 python monitor.py --dry-run            # scrape + compare, print changes, write nothing
 python monitor.py --local              # use data/local_state.json instead of Supabase
 python monitor.py --from-csv           # use the existing *_locations.csv instead of scraping
-python monitor.py --skip-browser       # skip sites that need a browser (Hollywood Feed, Mud Bay, Pet Food Express, Pet's Barn)
+python monitor.py --skip-browser       # skip sites that need a browser (needs_browser=True in banners.py)
 python monitor.py --force              # accept a scrape that failed validation
 python monitor.py --export-only        # just rewrite docs/location_monitor.json
 python test_compare.py                 # run the tests

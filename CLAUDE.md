@@ -93,7 +93,7 @@ Nine workflows in `.github/workflows/` run on schedule:
 | Daily WARN Act | daily | `warn.py` → sync |
 | Daily Community Impact | 22:30 daily | `community_impact_scraper.py` → `community_impact_auto_extract.py` (Groq) → sync |
 | Extraction master build | manual trigger | `build_extraction_masters.py` → sync |
-| Weekly location monitor | Mon 03:00 | `banner_location_monitoring_system/monitor.py` → `blms_*` tables + `docs/location_monitor.json` |
+| Location monitor | 03:00 daily | `banner_location_monitoring_system/monitor.py --due` (each company weekly on its own `run_day`) → `blms_*` tables + `docs/location_monitor.json` |
 
 All workflows commit updated CSVs back to `main` and call `sync_to_supabase.py`.
 

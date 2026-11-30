@@ -71,11 +71,22 @@ class ZyteSession:
         self.http = requests.Session()
 
     def get(self, url: str, headers=None, timeout: int = 180, **_) -> ZyteResponse:  # noqa: ARG002
+        return self._fetch(url, {}, timeout)
+
+    def post(self, url: str, json_body=None, headers: dict | None = None, timeout: int = 180) -> ZyteResponse:
+        """POST (e.g. a JSON / GraphQL API) through Zyte."""
+        import json as _json
+        req = {"httpRequestMethod": "POST", "httpRequestText": _json.dumps(json_body)}
+        hdrs = {"content-type": "application/json", **(headers or {})}
+        req["customHttpRequestHeaders"] = [{"name": k, "value": v} for k, v in hdrs.items()]
+        return self._fetch(url, req, timeout)
+
+    def _fetch(self, url: str, extra: dict, timeout: int) -> ZyteResponse:
         last = ""
         for attempt in range(self.retries):
             try:
                 r = self.http.post(API_URL, auth=(self.key, ""), timeout=timeout,
-                                   json={"url": url, "httpResponseBody": True})
+                                   json={"url": url, "httpResponseBody": True, **extra})
             except requests.RequestException as exc:
                 last = str(exc)
             else:

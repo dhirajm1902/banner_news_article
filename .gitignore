@@ -21,3 +21,8 @@ banner_location_monitoring_system/data/
 .browser_profile_*/
 banner_location_monitoring_system/surya_banner/petco_cache/
 banner_location_monitoring_system/surya_banner/psp_cache/
+# scraper caches (local re-run speed-ups; the monitor always fetches fresh)
+banner_location_monitoring_system/*_banner/*_cache.json
+banner_location_monitoring_system/*_banner/*_cache.json.tmp
+banner_location_monitoring_system/*_banner/*_details_cache.json
+banner_location_monitoring_system/*_banner/caseys_query.json

@@ -24,12 +24,18 @@ Company fields (banners.py)
                    incomplete (blocked / layout change) and nothing is removed.
   needs_browser    True = patchright + a display (xvfb-run in CI).
   country          default country when the scraper has none (default US)
+  run_day          weekday this company is scraped: mon, tue, wed, thu, fri,
+                   sat or sun. Spread heavy scrapers over different days so no
+                   single run is long or hammers one network. Left out, a fixed
+                   day is picked automatically from the key. A failed or
+                   incomplete scrape is retried on the next 2 days.
 
 To add a company: drop a scraper with a scrape() function into your folder
 and add one entry to your banners.py.
 To add a team member: add them to ANALYSTS and create <key>_banner/banners.py.
 """
 import importlib.util
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +51,10 @@ ANALYSTS = {
 }
 
 
+# weekday names in Python's date.weekday() order (Monday = 0)
+RUN_DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
 def analyst_dir(analyst: str) -> Path:
     return HERE / f"{analyst}_banner"
 
@@ -56,7 +66,14 @@ def _load_banners(analyst: str) -> list[dict]:
     spec = importlib.util.spec_from_file_location(f"banners_{analyst}", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return [{**c, "analyst": analyst} for c in getattr(mod, "COMPANIES", [])]
+    out = []
+    for c in getattr(mod, "COMPANIES", []):
+        day = str(c.get("run_day") or RUN_DAYS[zlib.crc32(c["key"].encode()) % 7]).lower()[:3]
+        if day not in RUN_DAYS:
+            raise ValueError(f"{analyst}_banner: '{c['key']}' has run_day '{c.get('run_day')}' - "
+                             f"use one of {', '.join(RUN_DAYS)}")
+        out.append({**c, "analyst": analyst, "run_day": day})
+    return out
 
 
 def _load_all() -> list[dict]:
