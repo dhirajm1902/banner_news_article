@@ -16,6 +16,9 @@ plus the service catalogue (serviceId -> name) used to decode StoreServices.
 
 Fetched store records are cached in ./psp_cache/ so re-runs skip stores
 already downloaded (delete the folder to refresh everything).
+
+The site refuses GitHub Actions' servers (403 on the sitemap). When that
+happens the whole run switches to the Zyte API (../zyte_fetch.py).
 """
 import json
 import os
@@ -24,8 +27,14 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
+import sys
+from pathlib import Path
+
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from zyte_fetch import ZyteSession, zyte_available  # noqa: E402
 
 SITEMAP_INDEX = "https://www.petsuppliesplus.com/sitemap.xml"
 OUTPUT_CSV = "petsuppliesplus_locations.csv"
@@ -65,11 +74,25 @@ def get_store_urls(session):
     child_maps = re.findall(r"<loc>([^<]+)</loc>", idx.text)
     urls = {}
     for sm in child_maps:
-        r = session.get(sm, headers=HEADERS, timeout=180)
-        r.raise_for_status()
-        for m in STORE_URL_RE.finditer(r.text):
+        for m in STORE_URL_RE.finditer(fetch_child_sitemap(session, sm)):
             urls.setdefault(m.group(1), m.group(0))
     return urls  # {store_number: url}
+
+
+def fetch_child_sitemap(session, sm):
+    """The child sitemap is a ~17 MB file on Sitecore's CDN (edge.sitecorecloud.io),
+    not on the site that blocks GitHub - and too large for Zyte. Fetch it directly;
+    in Zyte mode, if that fails too, reuse the store pages from the last CSV."""
+    try:
+        r = requests.get(sm, headers=HEADERS, timeout=180)
+        r.raise_for_status()
+        return r.text
+    except requests.RequestException as exc:
+        if not isinstance(session, ZyteSession) or not os.path.exists(OUTPUT_CSV):
+            raise
+        print(f"  child sitemap unavailable ({exc}) - using store pages from {OUTPUT_CSV}; "
+              "brand-new stores will be missed this run")
+        return "\n".join(pd.read_csv(OUTPUT_CSV, dtype=str)["Store Page"].dropna())
 
 
 def decode_flight(html):
@@ -212,13 +235,20 @@ def scrape(use_cache=False):
     (cached pages would hide changes). Pages that fail are counted in
     df.attrs["failed_pages"] so removals in that run get flagged for review."""
     os.makedirs(CACHE_DIR, exist_ok=True)
-    session = requests.Session()
-
-    urls = get_store_urls(session)
+    session, workers = requests.Session(), WORKERS
+    try:
+        urls = get_store_urls(session)
+    except requests.HTTPError as exc:
+        blocked = getattr(exc.response, "status_code", None) in (403, 429)
+        if not (blocked and zyte_available()):
+            raise
+        print(f"Site blocked this machine ({exc}) - switching to the Zyte API")
+        session, workers = ZyteSession(), 8
+        urls = get_store_urls(session)
     print(f"Found {len(urls)} store pages in sitemap")
 
     results = []
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_store, session, n, u, use_cache): n for n, u in urls.items()}
         for i, fut in enumerate(as_completed(futures), 1):
             results.append(fut.result())

@@ -9,15 +9,24 @@ FAST version:
      falling back to home page -> city pages if the sitemap is unavailable.
   4. Each store page's <script type="application/ld+json"> LocalBusiness
      block has address, phone, geo, hours, store id, services.
+
+Cloudflare never clears for GitHub Actions' servers, so when the check times
+out the same steps run through the Zyte API instead (../zyte_fetch.py).
 """
 import json
 import re
+import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import urljoin
 
 import pandas as pd
 from bs4 import BeautifulSoup
 from patchright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from zyte_fetch import ZyteSession, zyte_available  # noqa: E402
 
 BASE_URL = "https://locations.hollywoodfeed.com/"
 OUTPUT_CSV = "hollywood_feed_locations.csv"
@@ -55,8 +64,38 @@ async ([urls, mode]) => Promise.all(urls.map(async (u) => {
 # --------------------------------------------------------------------------- #
 # Fetch helpers
 # --------------------------------------------------------------------------- #
+def ld_payload(html):
+    """Same JSON FETCH_JS returns in 'ld' mode, built from raw HTML."""
+    soup = BeautifulSoup(html, "html.parser")
+    ld = [s.string or s.get_text() for s in soup.find_all("script", type="application/ld+json")]
+    links = [a.get("href") for a in soup.find_all("a", href=True)]
+    return json.dumps({"ld": ld, "links": links})
+
+
+def zyte_fetch_many(zyte, urls, mode="ld", label=""):
+    """Zyte version of fetch_many: same input, same output."""
+    def one(u):
+        try:
+            r = zyte.get(u)
+        except Exception as exc:  # noqa: BLE001 - counted as a failed page
+            print(f"    {u}: {exc}")
+            return u, None
+        if not r.ok:
+            return u, None
+        return u, (r.text if mode == "text" else ld_payload(r.text))
+
+    urls = list(urls)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = dict(pool.map(one, urls))
+    print(f"  {label} {len(urls)}/{len(urls)} (Zyte)")
+    return results
+
+
 def fetch_many(page, urls, mode="ld", label=""):
-    """Fetch URLs in parallel batches from inside the browser page."""
+    """Fetch URLs in parallel batches from inside the browser page
+    (page is a ZyteSession when running through the Zyte fallback)."""
+    if isinstance(page, ZyteSession):
+        return zyte_fetch_many(page, urls, mode, label)
     results = {}
     urls = list(urls)
     for i in range(0, len(urls), BATCH_SIZE):
@@ -110,7 +149,7 @@ def store_urls_from_sitemaps(page):
 
 def store_urls_from_cities(page):
     """Fallback: home page city links -> city pages -> store links."""
-    home_html = page.content()
+    home_html = page.get(BASE_URL).text if isinstance(page, ZyteSession) else page.content()
     soup = BeautifulSoup(home_html, "html.parser")
     cities, stores = set(), set()
     for a in soup.find_all("a", href=True):
@@ -204,28 +243,40 @@ def parse_store(blocks, url):
 
 
 # --------------------------------------------------------------------------- #
-def scrape():
-    """Return every location as a DataFrame (used by the location monitor)."""
+def collect(page):
+    """Store URLs + their pages. `page` is a browser page or a ZyteSession."""
+    # Store URLs: sitemap first, city pages as fallback
+    store_urls = store_urls_from_sitemaps(page)
+    if not store_urls:
+        print("Sitemap empty/unavailable - falling back to city pages")
+        store_urls = store_urls_from_cities(page)
+    store_urls = sorted(store_urls)
+    print(f"Found {len(store_urls)} store pages")
+    return store_urls, fetch_many(page, store_urls, label="store pages")
+
+
+def collect_with_browser():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
-        page = browser.new_page()
+        try:
+            page = browser.new_page()
+            print("Opening home page (Cloudflare check)...")
+            page.goto(BASE_URL, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_function("document.title !== 'Just a moment...'", timeout=45000)
+            return collect(page)
+        finally:
+            browser.close()
 
-        # 1. Pass Cloudflare once
-        print("Opening home page (Cloudflare check)...")
-        page.goto(BASE_URL, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_function("document.title !== 'Just a moment...'", timeout=45000)
 
-        # 2. Store URLs: sitemap first, city pages as fallback
-        store_urls = store_urls_from_sitemaps(page)
-        if not store_urls:
-            print("Sitemap empty/unavailable - falling back to city pages")
-            store_urls = store_urls_from_cities(page)
-        store_urls = sorted(store_urls)
-        print(f"Found {len(store_urls)} store pages")
-
-        # 3. Store details (parallel)
-        bodies = fetch_many(page, store_urls, label="store pages")
-        browser.close()
+def scrape():
+    """Return every location as a DataFrame (used by the location monitor)."""
+    try:
+        store_urls, bodies = collect_with_browser()
+    except Exception as exc:  # noqa: BLE001 - Cloudflare did not clear (e.g. GitHub Actions)
+        if not zyte_available():
+            raise
+        print(f"Browser route failed ({type(exc).__name__}) - switching to the Zyte API")
+        store_urls, bodies = collect(ZyteSession())
 
     records, failed = [], []
     for url in store_urls:

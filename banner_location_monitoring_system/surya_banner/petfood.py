@@ -24,8 +24,12 @@ import pandas as pd
 from bs4 import BeautifulSoup
 try:
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+    MAIN_WORLD = {}
 except ImportError:  # CI installs patchright (same API) for the location monitor
     from patchright.sync_api import sync_playwright, TimeoutError as PWTimeout
+    # patchright runs evaluate() in an isolated world by default, where the
+    # page's own globals (StoreLocator) don't exist - ask for the page's world.
+    MAIN_WORLD = {"isolated_context": False}
 
 url = "https://www.petfood.express/stores/"
 OUTPUT_CSV = "petfood_express_locations.csv"
@@ -105,7 +109,7 @@ def collect(headless=True):
             for attempt in range(3):
                 try:
                     with page.expect_response(is_detail, timeout=30000) as info:
-                        page.evaluate("n => StoreLocator.scrollToDiv('#storeDetails', n)", num)
+                        page.evaluate("n => StoreLocator.scrollToDiv('#storeDetails', n)", num, **MAIN_WORLD)
                     details[num] = info.value.text()
                     break
                 except PWTimeout:

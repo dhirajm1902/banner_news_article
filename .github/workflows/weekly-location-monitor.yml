@@ -61,6 +61,9 @@ jobs:
           # Separate Supabase project for location monitoring (not the main dashboard DB)
           BLMS_SUPABASE_URL: ${{ secrets.BLMS_SUPABASE_URL }}
           BLMS_SUPABASE_KEY: ${{ secrets.BLMS_SUPABASE_KEY }}
+          # Fallback for sites that block GitHub's servers (Hollywood Feed,
+          # Pet Supplies Plus) - only used when the direct route is refused
+          ZYTE_API_KEY: ${{ secrets.ZYTE_API_KEY }}
           BLMS_TRIGGER: ${{ github.event_name }}
           INPUT_COMPANY: ${{ github.event.inputs.company }}
           INPUT_SKIP_BROWSER: ${{ github.event.inputs.skip_browser }}
