@@ -1657,7 +1657,6 @@
                 <div class="glass rounded-2xl p-1 flex gap-1 flex-wrap justify-center" id="lmSubTabs">
                     <button class="sub-tab-btn active" data-view="dashboard" onclick="lmSwitchView('dashboard')"><i class="fas fa-gauge mr-1"></i> Dashboard</button>
                     <button class="sub-tab-btn" data-view="companies" onclick="lmSwitchView('companies')"><i class="fas fa-building mr-1"></i> Companies</button>
-                    <button class="sub-tab-btn" data-view="locations" onclick="lmSwitchView('locations')"><i class="fas fa-location-dot mr-1"></i> All Locations</button>
                     <button class="sub-tab-btn" data-view="new" onclick="lmSwitchView('new')"><i class="fas fa-circle-plus mr-1"></i> New</button>
                     <button class="sub-tab-btn" data-view="removed" onclick="lmSwitchView('removed')"><i class="fas fa-circle-minus mr-1"></i> Removed</button>
                     <button class="sub-tab-btn" data-view="updated" onclick="lmSwitchView('updated')"><i class="fas fa-pen-to-square mr-1"></i> Updated</button>
@@ -1716,11 +1715,6 @@
                     <option value="30">Last 30 days</option>
                     <option value="90">Last 90 days</option>
                     <option value="all">All time</option>
-                </select>
-                <select id="lmLocStatus" onchange="lmRender()" class="input-field px-4 py-3 text-sm hidden">
-                    <option value="active">Active only</option>
-                    <option value="removed">Removed only</option>
-                    <option value="all">Active + removed</option>
                 </select>
                 <button onclick="lmDownloadCSV()" class="btn-download px-5 py-3 rounded-xl font-medium flex items-center gap-2 text-sm whitespace-nowrap">
                     <i class="fas fa-download"></i><span>Download CSV</span>
@@ -4316,19 +4310,26 @@
     }
 
     async function lmLoadSupabase() {
-        const [analysts, companies, runs, locations, changes] = await Promise.all([
+        // Only changes (NEW / REMOVED / UPDATED) are loaded - not the full store list
+        // (tens of thousands of rows) nor UNCHANGED rows. Location counts come from
+        // each company's last successful run.
+        const [analysts, companies, runs, changes] = await Promise.all([
             // team table is optional (older databases): never let it break the tab
             lmFetchAll('blms_analysts', 'id,analyst_key,name,is_active').catch(e => { console.warn('blms_analysts:', e.message || e); return []; }),
             lmFetchAll('blms_companies', '*'),
             lmFetchAll('blms_scrape_runs', '*'),
-            lmFetchAll('blms_store_locations', LM_LOC_COLS),
             lmFetchAll('blms_location_changes', '*', q => q.neq('change_type', 'UNCHANGED')),
         ]);
-        const latest = companies.map(c => c.last_successful_run_id).filter(Boolean);
-        const unchanged = latest.length
-            ? await lmFetchAll('blms_location_changes', '*', q => q.eq('change_type', 'UNCHANGED').in('run_id', latest))
-            : [];
-        return { analysts, companies, runs, locations, changes: changes.concat(unchanged) };
+        // just the stores that changed: store-page links + per-store history
+        const ids = [...new Set(changes.map(c => c.location_id).filter(Boolean))];
+        const parts = [];
+        for (let i = 0; i < ids.length; i += 200) parts.push(ids.slice(i, i + 200));
+        const locations = (await Promise.all(parts.map(async part => {
+            const { data, error } = await lmClient().from('blms_store_locations').select(LM_LOC_COLS).in('id', part);
+            if (error) throw error;
+            return data;
+        }))).flat();
+        return { analysts, companies, runs, locations, changes };
     }
 
     async function lmLoad() {
@@ -4365,6 +4366,10 @@
         if (!lmAnalyst) lmAnalyst = await lmMyAnalyst(source) || 'all';
         if (lmAnalyst !== 'all' && !lm.analysts.some(a => a.analyst_key === lmAnalyst)) lmAnalyst = 'all';
         lm.latestRunIds = new Set(lm.companies.map(c => c.last_successful_run_id).filter(Boolean));
+        // active locations = what the last successful scrape found
+        const runById = Object.fromEntries(lm.runs.map(r => [r.id, r]));
+        lm.activeByCompany = Object.fromEntries(lm.companies.map(c =>
+            [c.id, (runById[c.last_successful_run_id] || {}).locations_found || 0]));
         lm.runs.sort((a, b) => b.id - a.id);
         // The JSON export slims UNCHANGED rows - fill store details from the location
         const locById = lm.locById = Object.fromEntries(lm.locations.map(l => [l.id, l]));
@@ -4427,7 +4432,7 @@
         }
         const reviews = lm.changes.filter(c => ids.has(c.company_id) && c.needs_review && c.review_status === 'pending').length;
         return { companies: ids.size, NEW: n('NEW'), REMOVED: n('REMOVED'), UPDATED: n('UPDATED'), reviews, issues,
-                 active: lm.locations.filter(l => ids.has(l.company_id) && l.is_active).length };
+                 active: [...ids].reduce((n, id) => n + (lm.activeByCompany[id] || 0), 0) };
     }
     function lmRenderAnalystBar() {
         const bar = document.getElementById('lmAnalystBar');
@@ -4469,6 +4474,7 @@
     }
 
     function lmSwitchView(view) {
+        if (view === 'locations') view = 'dashboard';
         lmView = view; lmLimit = LM_PAGE;
         const per = document.getElementById('lmPeriod');
         if (view === 'timeline' && per.value === 'latest') per.value = 'all';
@@ -4572,11 +4578,10 @@
         if (!lm.loaded) return;
         const isChangeView = ['dashboard','new','removed','updated','timeline'].includes(lmView);
         document.getElementById('lmPeriod').classList.toggle('hidden', !isChangeView);
-        document.getElementById('lmLocStatus').classList.toggle('hidden', lmView !== 'locations');
         lmRenderAnalystBar();
         lmRenderStats();
         const el = document.getElementById('lmContent');
-        const views = { dashboard: lmViewDashboard, companies: lmViewCompanies, locations: lmViewLocations,
+        const views = { dashboard: lmViewDashboard, companies: lmViewCompanies,
                         new: () => lmViewChanges('NEW'), removed: () => lmViewChanges('REMOVED'),
                         updated: () => lmViewChanges('UPDATED'), timeline: lmViewTimeline, history: lmViewHistory, review: lmViewReview };
         el.innerHTML = views[lmView]();
@@ -4588,7 +4593,7 @@
         const count = t => changes.filter(c => c.change_type === t).length;
         const reviews = lmPendingReviews().length + lmOpenRunIssues().length;
         setCount('lmStatCompanies', companies.length);
-        setCount('lmStatLocations', lm.locations.filter(l => l.is_active && lmCompanyFilter(l)).length);
+        setCount('lmStatLocations', companies.reduce((n, c) => n + (lm.activeByCompany[c.id] || 0), 0));
         setCount('lmStatNew', count('NEW'));
         setCount('lmStatRemoved', count('REMOVED'));
         setCount('lmStatUpdated', count('UPDATED'));
@@ -4610,7 +4615,7 @@
 
     function lmViewDashboard() {
         const all = lmFilteredChanges('all');
-        const types = ['all','NEW','REMOVED','UPDATED','UNCHANGED'];
+        const types = ['all','NEW','REMOVED','UPDATED'];
         const counts = Object.fromEntries(types.map(t => [t, t === 'all' ? all.length : all.filter(c => c.change_type === t).length]));
         const chips = types.map(t => `<button onclick="lmSetType('${t}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${lmChangeType === t ? 'bg-indigo-500/25 text-indigo-200 border-indigo-400/50' : 'text-gray-400 border-white/10 hover:text-gray-200'}">${t === 'all' ? 'All' : t} <span class="opacity-60">${counts[t]}</span></button>`).join('');
         const rows = (lmChangeType === 'all' ? all.filter(c => c.change_type !== 'UNCHANGED') : all.filter(c => c.change_type === lmChangeType));
@@ -4631,7 +4636,7 @@
             </div>`).join('');
         const more = rows.length > lmLimit ? `<div class="text-center py-3 border-t border-white/5"><button onclick="lmMore()" class="text-xs text-indigo-300">Show more (${rows.length - lmLimit} remaining)</button></div>` : '';
         const isLatest = document.getElementById('lmPeriod').value === 'latest';
-        const hint = lmChangeType === 'all' ? '<span class="text-[11px] text-gray-600">UNCHANGED hidden in “All” — use the chip to see them</span>' : '';
+        const hint = '';
         return `${lmTeamOverview()}
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <div class="xl:col-span-2 glass rounded-2xl overflow-hidden">
@@ -4667,8 +4672,7 @@
             const ch = lm.changes.filter(x => x.company_id === c.id && lmInPeriod(x));
             const n = t => ch.filter(x => x.change_type === t).length;
             const lastRun = lm.runs.find(r => r.company_id === c.id);
-            return { id: c.id, name: c.company_name, active: lm.locations.filter(l => l.company_id === c.id && l.is_active).length,
-                     total: lm.locations.filter(l => l.company_id === c.id).length,
+            return { id: c.id, name: c.company_name, active: lm.activeByCompany[c.id] || 0,
                      NEW: n('NEW'), REMOVED: n('REMOVED'), UPDATED: n('UPDATED'),
                      lastSuccess: c.last_success_at, lastRun, runStatus: lastRun && lastRun.status, company: c };
         });
@@ -4679,41 +4683,21 @@
         const rows = lmCompanySummaryRows().filter(s => lmCompanyFilter({ company_id: s.id })
             && (!term || s.name.toLowerCase().includes(term) || (s.company.website_url || '').toLowerCase().includes(term)));
         lmCsv = { rows: rows.map(s => ({ company: s.name, analyst: lmAnalystName(s.id), website_url: s.company.website_url, locator_url: s.company.locator_url, scraper_type: s.company.scraper_type,
-            scrape_frequency: s.company.scrape_frequency, is_active: s.company.is_active, active_locations: s.active, total_locations: s.total,
+            scrape_frequency: s.company.scrape_frequency, is_active: s.company.is_active, active_locations: s.active,
             last_scraped_at: s.company.last_scraped_at, last_run_status: s.runStatus, last_success_at: s.lastSuccess })),
-            name: 'companies', cols: ['company','analyst','website_url','locator_url','scraper_type','scrape_frequency','is_active','active_locations','total_locations','last_scraped_at','last_run_status','last_success_at'] };
+            name: 'companies', cols: ['company','analyst','website_url','locator_url','scraper_type','scrape_frequency','is_active','active_locations','last_scraped_at','last_run_status','last_success_at'] };
         const html = rows.map(s => `<tr>
             <td class="px-3 py-3"><div class="font-semibold text-gray-200">${highlight(s.name, term)}</div>${s.company.is_active ? '' : '<span class="text-[10px] text-gray-500 uppercase">paused</span>'}</td>
             <td class="px-3 py-3 text-xs text-gray-300 whitespace-nowrap">${escapeHtml(lmAnalystName(s.id))}</td>
             <td class="px-3 py-3 text-xs"><a class="text-blue-300 hover:underline" href="${escapeHtml(s.company.locator_url || s.company.website_url || '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml((s.company.website_url || '').replace(/^https?:\/\/(www\.)?/, ''))}</a></td>
             <td class="px-3 py-3 text-xs text-gray-400">${escapeHtml(s.company.scraper_type || '—')}</td>
             <td class="px-3 py-3 text-xs text-gray-400 capitalize">${escapeHtml(s.company.scrape_frequency || '—')}</td>
-            <td class="px-3 py-3 text-gray-200 font-semibold">${s.active}<span class="text-gray-600 font-normal text-xs"> / ${s.total}</span></td>
+            <td class="px-3 py-3 text-gray-200 font-semibold">${s.active.toLocaleString()}</td>
             <td class="px-3 py-3 text-xs text-gray-400 whitespace-nowrap">${lmDate(s.company.last_scraped_at, true)}</td>
             <td class="px-3 py-3">${s.runStatus ? lmBadge(s.runStatus, LM_RUN_STYLE[s.runStatus] || '') : '—'}</td>
             <td class="px-3 py-3 text-xs whitespace-nowrap"><span class="text-emerald-400">+${s.NEW}</span> <span class="text-rose-400">−${s.REMOVED}</span> <span class="text-amber-400">~${s.UPDATED}</span></td>
         </tr>`).join('');
-        return lmTable(['Company','Analyst','Website','Scraper','Frequency','Active / Total','Last Scrape','Last Status','Changes (period)'], html, rows.length);
-    }
-
-    function lmViewLocations() {
-        const term = lmTerm(), st = document.getElementById('lmLocStatus').value;
-        const rows = lm.locations.filter(l => lmCompanyFilter(l) && lmMatchesTerm(l, term)
-                && (st === 'all' || (st === 'active' ? l.is_active : !l.is_active)))
-            .sort((a, b) => lmCompanyName(a.company_id).localeCompare(lmCompanyName(b.company_id)) || (a.state || '').localeCompare(b.state || '') || (a.city || '').localeCompare(b.city || ''));
-        lmCsv = { rows, name: 'all_locations', cols: ['company','external_store_id','store_name','address','city','state','zip_code','country','phone','latitude','longitude','status','is_active','first_seen_at','last_seen_at','removed_at','store_page'] };
-        const html = rows.slice(0, lmLimit).map(l => `<tr class="${l.is_active ? '' : 'opacity-60'}">
-            <td class="px-3 py-2.5 text-xs text-indigo-300 whitespace-nowrap">${escapeHtml(lmCompanyName(l.company_id))}</td>
-            <td class="px-3 py-2.5 text-gray-200">${highlight(l.store_name || '—', term)}</td>
-            <td class="px-3 py-2.5 text-xs text-gray-400">${highlight(l.address || '—', term)}</td>
-            <td class="px-3 py-2.5 text-xs text-gray-300 whitespace-nowrap">${highlight(lmCityState(l), term)}</td>
-            <td class="px-3 py-2.5 text-xs text-gray-400 whitespace-nowrap">${escapeHtml(l.phone || '—')}</td>
-            <td class="px-3 py-2.5 text-xs whitespace-nowrap">${l.is_active ? escapeHtml(l.status || 'Open') : lmBadge('REMOVED', LM_TYPE_STYLE.REMOVED)}</td>
-            <td class="px-3 py-2.5 text-xs text-gray-500 whitespace-nowrap">${lmDate(l.first_seen_at)}</td>
-            <td class="px-3 py-2.5 text-xs text-gray-500 whitespace-nowrap">${lmDate(l.is_active ? l.last_seen_at : l.removed_at)}</td>
-            <td class="px-3 py-2.5">${lmVerifyLinks(l, l.id)}</td>
-        </tr>`).join('');
-        return lmTable(['Company','Store','Address','City / State / ZIP','Phone','Status','First Seen','Last Seen / Removed','Verify'], html, rows.length);
+        return lmTable(['Company','Analyst','Website','Scraper','Frequency','Active Locations','Last Scrape','Last Status','Changes (period)'], html, rows.length);
     }
 
     function lmViewChanges(type) {

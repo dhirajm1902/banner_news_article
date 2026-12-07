@@ -358,15 +358,12 @@ def export_dashboard(store, path: Path) -> None:
     analysts = [{k: a.get(k) for k in ("id", "analyst_key", "name", "is_active")}
                 for a in store.select(T_ANALYSTS)]
     runs = sorted(store.select(T_RUNS), key=lambda r: r["id"], reverse=True)[:500]
-    locations = [{k: v for k, v in r.items() if k not in ("raw_data", "address_key", "name_key")}
-                 for r in store.select(T_LOCATIONS)]
-    latest = {c.get("last_successful_run_id") for c in companies}
-    keep = ("id", "run_id", "company_id", "location_id", "change_type", "detected_at")
+    # Like the dashboard: only real changes, and only the stores they refer to
+    # (store-page links / history). Location counts come from the runs.
     changes = [c for c in store.select(T_CHANGES) if c["change_type"] != "UNCHANGED"]
-    # UNCHANGED rows only for each company's latest run, slimmed down - the
-    # dashboard fills name/address from `locations` via location_id.
-    changes += [{k: c[k] for k in keep} for c in store.select(T_CHANGES)
-                if c["change_type"] == "UNCHANGED" and c["run_id"] in latest]
+    changed_ids = {c["location_id"] for c in changes}
+    locations = [{k: v for k, v in r.items() if k not in ("raw_data", "address_key", "name_key")}
+                 for r in store.select(T_LOCATIONS) if r["id"] in changed_ids]
     def compact(rows):  # drop empty values - keeps the file small
         return [{k: v for k, v in r.items() if v not in (None, "", [], {})} for r in rows]
 

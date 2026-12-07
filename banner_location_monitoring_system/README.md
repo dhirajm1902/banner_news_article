@@ -126,8 +126,11 @@ person lands on their own companies the first time (matched by login email); the
 With **All** selected, the Dashboard shows a card per member with their new / removed / updated counts and anything
 waiting for review.
 
-The tab has these views: Dashboard (stat cards, change feed, per-company summary), Companies, All Locations,
+The tab has these views: Dashboard (stat cards, change feed, per-company summary), Companies,
 New, Removed, Updated (previous → current values per field), Change Timeline, Scrape History and Manual Review.
+To stay fast, the page loads only the changes (NEW / REMOVED / UPDATED) and the stores they refer to - never
+the full store list (tens of thousands of rows) or UNCHANGED rows. "Active locations" is the count from each
+company's last successful scrape. The full list is in Supabase (`blms_store_locations`) and the `*_locations.csv` files.
 **Change Timeline** is the history view: a weekly chart of new / updated / removed locations (click a week to
 filter) and a week-by-week list grouped by company. The clock button next to any store's Store page / Map links
 opens that store's own history: first seen, every change, removal, and whether it is still listed.
