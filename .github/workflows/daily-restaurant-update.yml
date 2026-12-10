@@ -19,18 +19,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0          # ← CHANGED: full clone so rebase works properly
 
-      - name: Install Chrome
-        uses: browser-actions/setup-chrome@v2
-        id: setup-chrome
-        with:
-          chrome-version: stable
-          install-chromedriver: true
-
-      - name: Set Chrome paths
-        run: |
-          echo "CHROME_BIN=${{ steps.setup-chrome.outputs.chrome-path }}" >> $GITHUB_ENV
-          echo "CHROMEDRIVER_PATH=${{ steps.setup-chrome.outputs.chromedriver-path }}" >> $GITHUB_ENV
-
+      # whatnow.com is read via its WordPress REST API - no browser needed.
       - name: Set up Python
         uses: actions/setup-python@v5.6.0
         with:
@@ -40,7 +29,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install --upgrade pip
-          pip install selenium beautifulsoup4 requests pandas openpyxl webdriver-manager "supabase>=2.0.0,<3.0.0"
+          pip install beautifulsoup4 requests pandas openpyxl "supabase>=2.0.0,<3.0.0"
 
       - name: Run restaurant scraper
         run: python restaurant_scraper.py
