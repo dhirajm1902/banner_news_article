@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-14",
-  "total": 5600,
+  "last_updated": "2026-12-15",
+  "total": 5606,
   "data": [
     {
       "state": "Alabama",
@@ -6694,6 +6694,26 @@
     },
     {
       "state": "Pennsylvania",
+      "company": "Gap, LLC",
+      "city": "1875 Franklin Mills Circle, Philadelphia, PA  19154",
+      "notice_date": "1/31/2027",
+      "layoff_date": "1/31/2027",
+      "employees_affected": "12",
+      "closure_type": "Closing",
+      "notes": "County: Philadelphia"
+    },
+    {
+      "state": "Pennsylvania",
+      "company": "Old Navy, LLC",
+      "city": "1618-22 Chestnut Street, Philadelphia, PA  19103 1207 Franklin Mills Circle, Philadelphia, PA  19154",
+      "notice_date": "2/6/2027 (Chestnut Street location); 1/30/2027 (Franklin Mills Circle location)",
+      "layoff_date": "2/6/2027 (Chestnut Street location); 1/30/2027 (Franklin Mills Circle location)",
+      "employees_affected": "25 (Chestnut Street location); 10 (Franklin Mills Circle location)",
+      "closure_type": "Closing",
+      "notes": "County: Philadelphia"
+    },
+    {
+      "state": "Pennsylvania",
       "company": "Mountain Laurel Recovery Center",
       "city": "355 Church Street, Westfield, PA  16950",
       "notice_date": "beginning 12/31/2026; ending 2/6/2027",
@@ -11734,6 +11754,46 @@
     },
     {
       "state": "Virginia",
+      "company": "The Catalight Foundation",
+      "city": "Virginia, VA",
+      "notice_date": "12/01/2026",
+      "layoff_date": "12/04/2026",
+      "employees_affected": "1",
+      "closure_type": "Layoff",
+      "notes": ""
+    },
+    {
+      "state": "Virginia",
+      "company": "Karsun Solutions",
+      "city": "Herndon, VA",
+      "notice_date": "12/11/2026",
+      "layoff_date": "08/14/2027",
+      "employees_affected": "235",
+      "closure_type": "Layoff",
+      "notes": ""
+    },
+    {
+      "state": "Virginia",
+      "company": "Amentum",
+      "city": "Falls Church, VA",
+      "notice_date": "12/08/2026",
+      "layoff_date": "02/08/2027",
+      "employees_affected": "9",
+      "closure_type": "Layoff",
+      "notes": ""
+    },
+    {
+      "state": "Virginia",
+      "company": "Mundy Maintenance Services and Operations, LLC",
+      "city": "Waynesboro, VA",
+      "notice_date": "12/09/2026",
+      "layoff_date": "12/31/2026",
+      "employees_affected": "61",
+      "closure_type": "Layoff",
+      "notes": ""
+    },
+    {
+      "state": "Virginia",
       "company": "Huntington Ingalls Mission Technologies",
       "city": "Virginia Beach, VA",
       "notice_date": "11/13/2026",
@@ -11767,7 +11827,7 @@
       "company": "Haynes Furniture Company, Inc.",
       "city": "Virginia Beach, VA",
       "notice_date": "10/30/2026",
-      "layoff_date": "12/14/2026",
+      "layoff_date": "12/15/2026",
       "employees_affected": "83",
       "closure_type": "Closure",
       "notes": ""
@@ -12397,7 +12457,7 @@
       "company": "AeroFarms, Inc. - Rescinded",
       "city": "Ringgold, VA",
       "notice_date": "04/29/2026",
-      "layoff_date": "12/14/2026",
+      "layoff_date": "12/15/2026",
       "employees_affected": "133",
       "closure_type": "Closure",
       "notes": ""
@@ -12984,6 +13044,16 @@
     },
     {
       "state": "Washington",
+      "company": "Boeing",
+      "city": "Puget Sound",
+      "notice_date": "12/10/2026",
+      "layoff_date": "1/22/2027",
+      "employees_affected": "835",
+      "closure_type": "Layoff",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Silgan Unicep Packaging LLC",
       "city": "Spokane",
       "notice_date": "12/8/2026",
@@ -13124,32 +13194,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Henry Bosma Orchards",
       "city": "Granger",
       "notice_date": "10/27/2026",
       "layoff_date": "11/30/2026",
       "employees_affected": "90",
       "closure_type": "Closure",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -13294,32 +13364,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Maverick Washington LLC / All Star Casino",
       "city": "Silverdale",
       "notice_date": "9/28/2026",
       "layoff_date": "11/30/2026",
       "employees_affected": "159",
       "closure_type": "Closure",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -13464,32 +13534,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "PeaceHealth",
       "city": "Clark, Skagit, and Whatcom Counties",
       "notice_date": "9/17/2026",
       "layoff_date": "11/20/2026",
       "employees_affected": "150",
       "closure_type": "Layoff",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -13634,32 +13704,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Georgia-Pacific Gypsum LLC",
       "city": "Tacoma",
       "notice_date": "9/1/2026",
       "layoff_date": "10/30/2026",
       "employees_affected": "120",
       "closure_type": "Closure",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -13804,32 +13874,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "80 Acres Urban Agriculture, Inc.",
       "city": "Marysville",
       "notice_date": "8/3/2026",
       "layoff_date": "8/3/2026",
       "employees_affected": "55",
       "closure_type": "Closure",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -13974,32 +14044,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "First Student, Inc.",
       "city": "Seattle",
       "notice_date": "6/17/2026",
       "layoff_date": "8/17/2026",
       "employees_affected": "111",
       "closure_type": "Layoff",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -14144,32 +14214,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Maersk",
       "city": "Sumner",
       "notice_date": "5/1/2026",
       "layoff_date": "6/30/2026",
       "employees_affected": "5",
       "closure_type": "Layoff",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -14314,32 +14384,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Agrimacs, Inc.",
       "city": "Chelan",
       "notice_date": "3/9/2026",
       "layoff_date": "5/8/2026",
       "employees_affected": "145",
       "closure_type": "Closure",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -14484,32 +14554,32 @@
     },
     {
       "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
+      "company": "12345678910...",
+      "city": "1",
+      "notice_date": "6",
+      "layoff_date": "2",
+      "employees_affected": "3",
+      "closure_type": "4",
+      "notes": ""
+    },
+    {
+      "state": "Washington",
       "company": "Amazon",
       "city": "Various locations in Washington",
       "notice_date": "1/30/2026",
       "layoff_date": "4/28/2026",
       "employees_affected": "2198",
       "closure_type": "Layoff",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "12345678910...",
-      "city": "1",
-      "notice_date": "6",
-      "layoff_date": "2",
-      "employees_affected": "3",
-      "closure_type": "4",
       "notes": ""
     },
     {
@@ -14649,16 +14719,6 @@
       "notice_date": "11/21/2025",
       "layoff_date": "1/20/2026",
       "employees_affected": "57",
-      "closure_type": "Layoff",
-      "notes": ""
-    },
-    {
-      "state": "Washington",
-      "company": "Nordstrom Credit Bank",
-      "city": "Remote in Washington",
-      "notice_date": "11/20/2025",
-      "layoff_date": "3/1/2026",
-      "employees_affected": "6",
       "closure_type": "Layoff",
       "notes": ""
     },
@@ -44233,16 +44293,6 @@
       "notes": "1 - Northeastern Workforce Board"
     },
     {
-      "state": "Maine",
-      "company": "Applegreen",
-      "city": "Cumberland Center",
-      "notice_date": "10/12/2026",
-      "layoff_date": "",
-      "employees_affected": "",
-      "closure_type": "WARN",
-      "notes": "4 - Coastal Counties Local Area 4"
-    },
-    {
       "state": "Michigan",
       "company": "Samaritas",
       "city": "Grand Rapids, Michigan",
@@ -44314,16 +44364,6 @@
     },
     {
       "state": "Michigan",
-      "company": "Grouper Acquisition Company, Inc.",
-      "city": "Galesburg, Michigan",
-      "notice_date": "",
-      "layoff_date": "",
-      "employees_affected": "160",
-      "closure_type": "Company closure",
-      "notes": "Kalamazoo"
-    },
-    {
-      "state": "Michigan",
       "company": "GMRI, Inc., d/b/a Bahama Breeze",
       "city": "Livonia, Michigan",
       "notice_date": "",
@@ -44331,6 +44371,16 @@
       "employees_affected": "66",
       "closure_type": "Company closure",
       "notes": "Wayne"
+    },
+    {
+      "state": "Michigan",
+      "company": "Grouper Acquisition Company, Inc.",
+      "city": "Galesburg, Michigan",
+      "notice_date": "",
+      "layoff_date": "",
+      "employees_affected": "160",
+      "closure_type": "Company closure",
+      "notes": "Kalamazoo"
     },
     {
       "state": "Michigan",
@@ -44404,6 +44454,16 @@
     },
     {
       "state": "Michigan",
+      "company": "Oakland Stamping LLC, d/b/a AUTOKINITON",
+      "city": "Detroit, Michigan",
+      "notice_date": "",
+      "layoff_date": "",
+      "employees_affected": "201",
+      "closure_type": "Facility closure",
+      "notes": "Wayne"
+    },
+    {
+      "state": "Michigan",
       "company": "Factory ZERO Detroit-Hamtramck Assembly Center",
       "city": "Detroit, Michigan",
       "notice_date": "",
@@ -44421,16 +44481,6 @@
       "employees_affected": "67",
       "closure_type": "Layoff",
       "notes": "Kent"
-    },
-    {
-      "state": "Michigan",
-      "company": "Oakland Stamping LLC, d/b/a AUTOKINITON",
-      "city": "Detroit, Michigan",
-      "notice_date": "",
-      "layoff_date": "",
-      "employees_affected": "201",
-      "closure_type": "Facility closure",
-      "notes": "Wayne"
     },
     {
       "state": "Michigan",
@@ -44454,6 +44504,16 @@
     },
     {
       "state": "Michigan",
+      "company": "Avancez",
+      "city": "Hazel Park, Michigan",
+      "notice_date": "",
+      "layoff_date": "12/05/2025",
+      "employees_affected": "143",
+      "closure_type": "Layoff",
+      "notes": "Oakland"
+    },
+    {
+      "state": "Michigan",
       "company": "The Taubman Company LLC",
       "city": "Bloomfield Hills, Michigan",
       "notice_date": "",
@@ -44471,16 +44531,6 @@
       "employees_affected": "25",
       "closure_type": "Facility closure",
       "notes": "Gladwin"
-    },
-    {
-      "state": "Michigan",
-      "company": "Avancez",
-      "city": "Hazel Park, Michigan",
-      "notice_date": "",
-      "layoff_date": "12/05/2025",
-      "employees_affected": "143",
-      "closure_type": "Layoff",
-      "notes": "Oakland"
     },
     {
       "state": "Michigan",
@@ -45654,9 +45704,19 @@
     },
     {
       "state": "Nebraska",
+      "company": "Eurofins",
+      "city": "Lincoln",
+      "notice_date": "12/04/2026",
+      "layoff_date": "",
+      "employees_affected": "6",
+      "closure_type": "",
+      "notes": ""
+    },
+    {
+      "state": "Nebraska",
       "company": "Endeavors",
       "city": "Remote",
-      "notice_date": "10/29/26",
+      "notice_date": "10/29/2026",
       "layoff_date": "",
       "employees_affected": "4",
       "closure_type": "",
