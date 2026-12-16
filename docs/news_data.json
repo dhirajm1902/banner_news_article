@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T07:05:35.702728+00:00",
+  "generated": "2026-12-16T12:21:00.744370+00:00",
   "articles": [
     {
       "status": "Opening",
@@ -15,7 +15,7 @@
     {
       "status": "Opening",
       "industry": "Gyms / Fitness",
-      "region": "Canada",
+      "region": "USA",
       "title": "Fit Life Health Clubs Announces Grand Opening of State-of-the-Art Fitness Center in Great Falls, Montana",
       "source": "PR Newswire",
       "published_date": "2026-12-14 13:41:00",
@@ -59,7 +59,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "State House restaurant now open in downtown Columbus",
       "source": "The Business Journals",
       "published_date": "2026-12-15 18:01:00",
@@ -94,10 +94,21 @@
       "industry": "Restaurants",
       "region": "USA",
       "title": "This longtime Lexington pizza, Greek restaurant will close, seeking new location",
-      "source": "Yahoo",
+      "source": "The State",
       "published_date": "2026-12-15 16:11:53",
-      "direct_link": "https://www.yahoo.com/news/articles/longtime-lexington-pizza-greek-restaurant-161153474.html",
+      "direct_link": "https://www.thestate.com/living/food-drink/article318564936.html",
       "keyword": "new location",
+      "relevance_score": 7
+    },
+    {
+      "status": "Closing",
+      "industry": "Footwear",
+      "region": "USA",
+      "title": "Arkansas-based shoe store chain closing all locations after 70+ years",
+      "source": "FOX16.com",
+      "published_date": "2026-12-15 16:06:59",
+      "direct_link": "https://www.fox16.com/news/state-news/arkansas-based-shoe-store-chain-closing-all-locations-after-70-years/?nxsparam=9",
+      "keyword": "closing all locations",
       "relevance_score": 7
     },
     {
@@ -147,10 +158,10 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "USA",
+      "region": "Canada",
       "title": "A new shop opened at Mill Station shopping center, Owings Mills, MD, in 2026. A restaurant is coming soon.",
       "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-15 06:46:49",
+      "published_date": "2026-12-15 07:17:49",
       "direct_link": "https://www.newsbreak.com/news/5070943994532-a-new-shop-opened-at-mill-station-shopping-center-owings-mills-md-in-2026-a-restaurant-is-coming-soon",
       "keyword": "coming soon",
       "relevance_score": 7
@@ -222,17 +233,6 @@
       "relevance_score": 7
     },
     {
-      "status": "Closing",
-      "industry": "Footwear",
-      "region": "Canada",
-      "title": "Arkansas-based shoe store chain closing all locations after 70+ years",
-      "source": "KNWA FOX24",
-      "published_date": "2026-12-14 21:17:40",
-      "direct_link": "https://www.nwahomepage.com/news/arkansas-based-shoe-store-chain-closing-all-locations-after-70-years/",
-      "keyword": "closing all locations",
-      "relevance_score": 7
-    },
-    {
       "status": "Opening",
       "industry": "Hospitality",
       "region": "USA",
@@ -246,7 +246,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Chef David Castro Hussong’s Ensenada restaurant, La Morocha, is now open in Los Angeles",
       "source": "Nation’s Restaurant News",
       "published_date": "2026-12-14 19:04:58",
@@ -278,7 +278,7 @@
     },
     {
       "status": "Opening",
-      "industry": "Foodservice Distributors",
+      "industry": "Foodservice Distributors, Restaurants",
       "region": "USA",
       "title": "Forget Costco. A new Phoenix restaurant supply warehouse is now open",
       "source": "azcentral.com and The Arizona Republic",
@@ -311,23 +311,12 @@
     },
     {
       "status": "Opening",
-      "industry": "Grocery",
-      "region": "USA",
-      "title": "Franklin's First Aldi Grocery Store Now Open in Wisconsin",
-      "source": "Hoodline",
-      "published_date": "2026-12-14 12:48:14",
-      "direct_link": "https://hoodline.com/2026/12/franklin-s-first-aldi-opens-with-long-checkout-lines/",
-      "keyword": "now open",
-      "relevance_score": 7
-    },
-    {
-      "status": "Opening",
       "industry": "Grocery Wholesale",
       "region": "USA",
-      "title": "BJ’s Wholesale Club Announces December 16 Grand Opening for Lecanto, Florida, Location",
-      "source": "Business Wire",
-      "published_date": "2026-12-14 11:45:00",
-      "direct_link": "https://www.businesswire.com/news/home/20261214143237/en/BJs-Wholesale-Club-Announces-December-16-Grand-Opening-for-Lecanto-Florida-Location",
+      "title": "BJ's Wholesale Club Announces December 16 Grand Opening for Lecanto, Florida, Location",
+      "source": "Finviz",
+      "published_date": "2026-12-14 12:35:18",
+      "direct_link": "https://finviz.com/news/432997/bjs-wholesale-club-announces-december-16-grand-opening-for-lecanto-florida-location",
       "keyword": "grand opening",
       "relevance_score": 7
     },
@@ -827,20 +816,86 @@
       "relevance_score": 6
     },
     {
-      "status": "Opening",
+      "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Belvedere at Montville Celebrates Grand Opening with Ribbon Cutting for New 55+ Luxury Apartments",
-      "source": "TAPinto",
-      "published_date": "2026-12-16 04:48:04",
-      "direct_link": "https://www.tapinto.net/towns/montville/articles/belvedere-at-montville-celebrates-grand-opening-with-ribbon-cutting-for-new-55-luxury-apartments",
-      "keyword": "ribbon cutting",
+      "region": "Canada",
+      "title": "Cabela’s Announces Permanent Closure of Its Final Missouri Store",
+      "source": "Coinpaper",
+      "published_date": "2026-12-16 11:37:46",
+      "direct_link": "https://coinpaper.com/40525/cabela-s-announces-permanent-closure-of-its-final-missouri-store",
+      "keyword": "permanent closure",
       "relevance_score": 5
     },
     {
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Kami Ramen Bar Now Open",
+      "source": "The MoCo Show -",
+      "published_date": "2026-12-16 11:00:44",
+      "direct_link": "https://mocoshow.com/2026/12/16/kami-ramen-bar-now-open/",
+      "keyword": "now open",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "RiverSoft Targets 3x Quick-Commerce Sales After Expanding to Swiggy Instamart, BigBasket",
+      "source": "Indian Retailer",
+      "published_date": "2026-12-16 10:22:31",
+      "direct_link": "https://www.indianretailer.com/news/riversoft-targets-3x-quick-commerce-sales-after-expanding-swiggy-instamart-bigbasket",
+      "keyword": "expanding to",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Shoppers Stop adds two new stores, launches Chanel and Sisley Paris",
+      "source": "scanx.trade",
+      "published_date": "2026-12-16 09:28:08",
+      "direct_link": "https://scanx.trade/stock-market-news/companies/shoppers-stop-adds-two-new-stores-launches-chanel-sisley-paris/58958629",
+      "keyword": "new store",
+      "relevance_score": 5
+    },
+    {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Hearing about the discount, they rushed to the store; when the shutters opened, a stampede occurred.",
+      "source": "Haberler.com",
+      "published_date": "2026-12-16 08:22:09",
+      "direct_link": "https://en.haberler.com/hearing-about-the-discount-they-rushed-to-the-2359016/",
+      "keyword": "shutters",
+      "relevance_score": 5
+    },
+    {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "'Heartbroken' team confirms permanent closure of popular Taunton soft play area",
+      "source": "Somerset County Gazette",
+      "published_date": "2026-12-16 05:00:00",
+      "direct_link": "https://www.somersetcountygazette.co.uk/news/26819868.taunton-soft-play-area-closed-family-left-heartbroken/",
+      "keyword": "permanent closure",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Belvedere at Montville Celebrates Grand Opening with Ribbon Cutting for New 55+ Luxury Apartments",
+      "source": "TAPinto",
+      "published_date": "2026-12-16 04:48:04",
+      "direct_link": "https://www.tapinto.net/towns/montville/sections/business-and-finance/articles/belvedere-at-montville-celebrates-grand-opening-with-ribbon-cutting-for-new-55-luxury-apartments",
+      "keyword": "ribbon cutting",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
       "title": "Trader Joe's Plans 17 New Stores Across 14 States in 2027",
       "source": "Demokratis.co.id",
       "published_date": "2026-12-16 00:14:34",
@@ -929,6 +984,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Nichols celebrates opening of new Natchitoches location with ribbon cutting",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-15 21:05:47",
+      "direct_link": "https://www.newsbreak.com/news/5072202875936-nichols-celebrates-opening-of-new-natchitoches-location-with-ribbon-cutting",
+      "keyword": "ribbon cutting",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Ranalli's Plans To Open 1st Suburban Location In January In Downers Grove",
       "source": "Patch",
       "published_date": "2026-12-15 20:45:32",
@@ -948,9 +1014,20 @@
       "relevance_score": 5
     },
     {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "California burger chain files for bankruptcy soon after Sacramento closure",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-15 20:26:35",
+      "direct_link": "https://www.newsbreak.com/the-coconut-mama-317784482/5072111935258-california-burger-chain-files-for-bankruptcy-soon-after-sacramento-closure",
+      "keyword": "bankruptcy",
+      "relevance_score": 5
+    },
+    {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "USA",
+      "region": "Canada",
       "title": "Two Roberta’s alums just opened a diner-inspired restaurant in the West Village",
       "source": "Time Out Worldwide",
       "published_date": "2026-12-15 20:00:52",
@@ -972,23 +1049,12 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Pakistani barbecue chain Al Haaj Bundoo Khan now open for takeout in Richardson",
       "source": "Community Impact Newspaper",
       "published_date": "2026-12-15 20:00:00",
       "direct_link": "https://communityimpact.com/richardson/dining/pakistani-barbecue-chain-al-haaj-bundoo-khan-now-open-for-takeout-in-richardson/",
       "keyword": "now open",
-      "relevance_score": 5
-    },
-    {
-      "status": "Closing",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "California burger chain files for bankruptcy soon after Sacramento closure",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-15 19:58:57",
-      "direct_link": "https://www.newsbreak.com/the-coconut-mama-317784482/5072111935258-california-burger-chain-files-for-bankruptcy-soon-after-sacramento-closure",
-      "keyword": "bankruptcy",
       "relevance_score": 5
     },
     {
@@ -1016,7 +1082,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Ukraine open for business",
       "source": "Open4business.com.ua.",
       "published_date": "2026-12-15 19:14:22",
@@ -1093,7 +1159,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Super Mercado Thriftway announces store closing",
       "source": "CBS7",
       "published_date": "2026-12-15 17:17:00",
@@ -1126,7 +1192,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Bridgeport's Mountaineer Grille announces permanent closure Dec. 31",
       "source": "WV News",
       "published_date": "2026-12-15 16:42:00",
@@ -1159,7 +1225,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Texas brewery to open new location in San Antonio",
       "source": "CoStar",
       "published_date": "2026-12-15 15:34:59",
@@ -1192,7 +1258,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Officials hold grand opening of Jackie Robinson Fieldhouse",
       "source": "The Beverly Review",
       "published_date": "2026-12-15 15:17:00",
@@ -1203,7 +1269,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "DXD Capital Announces Grand Opening of New Self Storage Facility in Snohomish, Washington",
       "source": "The Des Moines Register",
       "published_date": "2026-12-15 14:52:07",
@@ -1236,7 +1302,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "KFC rival quietly closes three restaurants as diners spot ‘permanently closed’ signs",
       "source": "The Sun",
       "published_date": "2026-12-15 11:57:02",
@@ -1253,6 +1319,17 @@
       "published_date": "2026-12-15 11:47:49",
       "direct_link": "https://tylerpaper.com/2026/12/15/business-beat-new-starbucks-now-open-in-tyler-other-eateries-businesses-boom-across-east-texas/",
       "keyword": "now open",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Superdrug opens new store at Cwmbran Retail Park creating 18 jobs",
+      "source": "Herald.Wales",
+      "published_date": "2026-12-15 11:22:42",
+      "direct_link": "https://herald.wales/cwmbran/superdrug-opens-new-store-at-cwmbran-retail-park-creating-18-jobs/",
+      "keyword": "new store",
       "relevance_score": 5
     },
     {
@@ -1302,7 +1379,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "A French customer’s liquidation closed without paying your criminal damages award: can you still enforce it?",
       "source": "Hassan KOHEN",
       "published_date": "2026-12-15 08:37:56",
@@ -1335,7 +1412,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Tarpon Tourney Registration Now Open",
       "source": "Beach Talk Radio News",
       "published_date": "2026-12-15 06:05:24",
@@ -1456,7 +1533,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Life Time Naperville To Host Grand Opening Dec. 30",
       "source": "Patch",
       "published_date": "2026-12-14 21:47:17",
@@ -1500,7 +1577,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "New Details Emerge On Best Buy's Plans To Open In Milford",
       "source": "Patch",
       "published_date": "2026-12-14 20:20:47",
@@ -1545,6 +1622,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Opening Soon",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-14 18:59:52",
+      "direct_link": "https://www.newsbreak.com/we-are-lufkin-341419333/5069467815202-opening-soon-new-buc-ee-s-stores-opening-in-2027-and-beyond",
+      "keyword": "opening soon",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Lebanese chicken pop-up now open in Mosaic District’s NAJA Mediterranean",
       "source": "FFXnow",
       "published_date": "2026-12-14 18:45:05",
@@ -1566,23 +1654,12 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Popular Pittsburgh Retail Store Closing After 99 Years",
       "source": "Patch",
       "published_date": "2026-12-14 18:05:05",
       "direct_link": "https://patch.com/pennsylvania/pittsburgh/popular-pittsburgh-retail-store-closing-after-99-years",
       "keyword": "store closing",
-      "relevance_score": 5
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Opening Soon",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-14 17:43:38",
-      "direct_link": "https://www.newsbreak.com/we-are-killeen-341419335/5069456978013-opening-soon-new-buc-ee-s-stores-opening-in-2027-and-beyond",
-      "keyword": "opening soon",
       "relevance_score": 5
     },
     {
@@ -1611,6 +1688,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "32-Year-Old Man Gets Backlash After Announcing Plans to Open NYC Pizza Shop Just 4 Months Before His Twins Are Born, With Critics Questioning His Timing and Priorities",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-14 17:29:36",
+      "direct_link": "https://www.newsbreak.com/timeless-dishes-377396610/5069369008887-32-year-old-man-gets-backlash-after-announcing-plans-to-open-nyc-pizza-shop-just-4-months-before-his-twins-are-born-with-critics-questioning-his-timing-and-priorities",
+      "keyword": "plans to open",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "New book and plant shop, The Reading Garden, now open in Olathe",
       "source": "Johnson County Post",
       "published_date": "2026-12-14 17:00:34",
@@ -1621,7 +1709,7 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Jack in the Box is closing more stores: See a list of locations where the fast food chain has been losing the most",
       "source": "Fast Company",
       "published_date": "2026-12-14 16:49:28",
@@ -1644,17 +1732,6 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
-      "title": "32-Year-Old Man Gets Backlash After Announcing Plans to Open NYC Pizza Shop Just 4 Months Before His Twins Are Born, With Critics Questioning His Timing and Priorities",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-14 16:31:44",
-      "direct_link": "https://www.newsbreak.com/timeless-dishes-377396610/5069369008887-32-year-old-man-gets-backlash-after-announcing-plans-to-open-nyc-pizza-shop-just-4-months-before-his-twins-are-born-with-critics-questioning-his-timing-and-priorities",
-      "keyword": "plans to open",
-      "relevance_score": 5
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
       "title": "Pirates of the Caribbean Permit Filed Ahead of 2027 Closure",
       "source": "BlogMickey.com",
       "published_date": "2026-12-14 15:48:50",
@@ -1665,7 +1742,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "In 1930, developer John J. Harden opened a Fort Worth public market under an 85-foot tower; 96 years later, the building is now open with a café",
       "source": "Secret Dallas",
       "published_date": "2026-12-14 15:46:18",
@@ -1676,7 +1753,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Dunham’s Sports Holds Grand Opening of Pottstown-Area Store",
       "source": "92.5 XTU",
       "published_date": "2026-12-14 15:30:11",
@@ -1687,7 +1764,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Hangry Cluck Now Open In Downers Grove",
       "source": "Patch",
       "published_date": "2026-12-14 14:41:16",
@@ -1748,6 +1825,17 @@
       "published_date": "2026-12-14 12:00:00",
       "direct_link": "https://www.aol.co.uk/articles/kfc-closing-locations-10-states-120000000.html",
       "keyword": "closing locations",
+      "relevance_score": 5
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "BJ’s Wholesale Club Announces December 16 Grand Opening for Lecanto, Florida, Location",
+      "source": "Business Wire",
+      "published_date": "2026-12-14 11:45:00",
+      "direct_link": "https://www.businesswire.com/news/home/20261214143237/en/BJs-Wholesale-Club-Announces-December-16-Grand-Opening-for-Lecanto-Florida-Location",
+      "keyword": "grand opening",
       "relevance_score": 5
     },
     {
@@ -2364,17 +2452,6 @@
       "published_date": "2026-12-11 14:50:00",
       "direct_link": "https://www.floridatoday.com/story/grocery/shopping/2026/12/11/aldis-newest-brevard-county-grocery-store-is-officially-open/93188797007/",
       "keyword": "now open",
-      "relevance_score": 5
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Superdrug opens new store at Cwmbran Retail Park creating 18 jobs",
-      "source": "Herald.Wales",
-      "published_date": "2026-12-11 14:30:00",
-      "direct_link": "https://herald.wales/cwmbran/superdrug-opens-new-store-at-cwmbran-retail-park-creating-18-jobs/",
-      "keyword": "new store",
       "relevance_score": 5
     },
     {
@@ -3732,6 +3809,39 @@
     },
     {
       "status": "Opening",
+      "industry": "Restaurants",
+      "region": "USA",
+      "title": "Bartolini is moving: Milan’s only three-Michelin-star restaurant is leaving Mudec and heading to “Lo Sdraiato,” CityLife’s new wave-shaped building set to open in 2027",
+      "source": "Secret Milano",
+      "published_date": "2026-12-16 09:01:07",
+      "direct_link": "https://milanosegreta.co/en/bartolini-restaurant-mudec-sdraiato-citylife-en/",
+      "keyword": "under construction",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Grocery",
+      "region": "USA",
+      "title": "Randalstown grocery store and fuel station reopens",
+      "source": "Insider Media Ltd",
+      "published_date": "2026-12-16 06:03:17",
+      "direct_link": "https://www.insidermedia.com/news/ireland/randalstown-grocery-store-and-fuel-station-reopens-2.2m-transformation-supported-by-danske-bank",
+      "keyword": "new store",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Books / Toys / Gaming",
+      "region": "USA",
+      "title": "The Last Bookstore is close to shuttering its 3 L.A. locations—but Angelenos can help save it",
+      "source": "Time Out Worldwide",
+      "published_date": "2026-12-16 05:37:30",
+      "direct_link": "https://www.timeout.com/los-angeles/news/the-last-bookstore-is-close-to-shuttering-its-3-l-a-locationsbut-angelenos-can-help-save-it-121526",
+      "keyword": "new location",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
       "industry": "Grocery",
       "region": "USA",
       "title": "T&T Supermarket Will Open Store In Woodland Hills",
@@ -3743,24 +3853,24 @@
     },
     {
       "status": "Opening",
-      "industry": "Grocery",
+      "industry": "Hospitality",
       "region": "USA",
-      "title": "FIRST LOOK: Inside Epsom's long-awaited new Aldi supermarket as doors open",
-      "source": "Sutton Guardian",
-      "published_date": "2026-12-16 05:00:00",
-      "direct_link": "https://www.yourlocalguardian.co.uk/news/26821094.first-look-inside-epsoms-newly-opened-aldi-supermarket/",
+      "title": "Global Agents to Open Renovated Hotel in Beppu in February 2027",
+      "source": "estie",
+      "published_date": "2026-12-16 05:15:41",
+      "direct_link": "https://www.estie.jp/portal/en/article/58f5563d-6341-4dfa-ae37-d9b5a9a562bc",
       "keyword": "plans to open",
       "relevance_score": 4
     },
     {
       "status": "Opening",
-      "industry": "Books / Toys / Gaming",
+      "industry": "Grocery",
       "region": "USA",
-      "title": "The Last Bookstore is close to shuttering its 3 L.A. locations—but Angelenos can help save it",
-      "source": "Time Out Worldwide",
-      "published_date": "2026-12-16 03:39:32",
-      "direct_link": "https://www.timeout.com/los-angeles/news/the-last-bookstore-is-close-to-shuttering-its-3-l-a-locationsbut-angelenos-can-help-save-it-121526",
-      "keyword": "new location",
+      "title": "FIRST LOOK: Inside Epsom's long-awaited new Aldi supermarket as doors open",
+      "source": "Surrey Comet",
+      "published_date": "2026-12-16 05:00:00",
+      "direct_link": "https://www.surreycomet.co.uk/news/26821094.first-look-inside-epsoms-newly-opened-aldi-supermarket/",
+      "keyword": "plans to open",
       "relevance_score": 4
     },
     {
@@ -3791,7 +3901,7 @@
       "region": "Canada",
       "title": "Celeb favourite Thai restaurant now open at Square One in Mississauga",
       "source": "YourCityWithIN's",
-      "published_date": "2026-12-16 01:07:30",
+      "published_date": "2026-12-16 01:14:46",
       "direct_link": "https://www.yourcitywithin.com/celeb-favourite-thai-restaurant-now-open-at-square-one-in-mississauga/",
       "keyword": "grand opening",
       "relevance_score": 4
@@ -3805,6 +3915,17 @@
       "published_date": "2026-12-15 23:49:44",
       "direct_link": "https://www.centralillinoisproud.com/news/local-news/cj-harvest-grocery-spring-opening/",
       "keyword": "grand opening",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Hospitality",
+      "region": "USA",
+      "title": "New York’s The Carlyle Is Opening Hotels in Dubai and Tokyo",
+      "source": "www.luxurytravelreport.com",
+      "published_date": "2026-12-15 23:14:14",
+      "direct_link": "https://www.luxurytravelreport.com/hotels-resorts/articles/the-carlyle-new-york-dubai-tokyo-hotel-openings",
+      "keyword": "plans to open",
       "relevance_score": 4
     },
     {
@@ -3867,9 +3988,9 @@
       "industry": "Grocery",
       "region": "USA",
       "title": "A Johnson County grocery store is about to open. Look inside",
-      "source": "Kansas City Star",
-      "published_date": "2026-12-15 21:46:00",
-      "direct_link": "https://www.kansascity.com/news/business/openings-closings/article318473935.html",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-15 21:46:49",
+      "direct_link": "https://www.newsbreak.com/the-kansas-city-star-1592484/5072320781876-a-johnson-county-grocery-store-is-about-to-open-look-inside",
       "keyword": "under construction",
       "relevance_score": 4
     },
@@ -3887,12 +4008,12 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "USA",
+      "region": "Canada",
       "title": "Restaurant Roundup: Mother's Ruin, Sho Pizza near debuts for 2nd locations",
       "source": "The Business Journals",
       "published_date": "2026-12-15 20:43:00",
       "direct_link": "https://www.bizjournals.com/nashville/news/2026/12/15/restaurant-roundup-mothers-ruin-sho-pizza-open.html",
-      "keyword": "breaks ground",
+      "keyword": "build out",
       "relevance_score": 4
     },
     {
@@ -3909,7 +4030,7 @@
     {
       "status": "Opening",
       "industry": "Furniture / Mattress",
-      "region": "USA",
+      "region": "Canada",
       "title": "What’s moving into the former furniture store in Eastland Plaza?",
       "source": "The Herald-Times",
       "published_date": "2026-12-15 20:03:00",
@@ -3919,7 +4040,7 @@
     },
     {
       "status": "Opening",
-      "industry": "Restaurants",
+      "industry": "Hospitality, Restaurants",
       "region": "USA",
       "title": "Revived River Walk hotel sets opening date for restaurant",
       "source": "The Business Journals",
@@ -3986,7 +4107,7 @@
     {
       "status": "Opening",
       "industry": "Auto Parts",
-      "region": "USA",
+      "region": "Canada",
       "title": "Driver injured after vehicle crashes into Delco auto parts store",
       "source": "The News Reporter",
       "published_date": "2026-12-15 18:10:00",
@@ -3997,11 +4118,22 @@
     {
       "status": "Opening",
       "industry": "Electronics / Distributors",
-      "region": "Canada",
+      "region": "USA",
       "title": "Munich Airport expands retail offering with new souvenir and electronics stores​",
       "source": "Airport Suppliers",
       "published_date": "2026-12-15 17:36:59",
       "direct_link": "https://www.airport-suppliers.com/airport_press_release/munich-airport-expands-retail-offering-with-new-souvenir-and-electronics-stores/",
+      "keyword": "new store",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Grocery",
+      "region": "USA",
+      "title": "Major supermarket to close Essex stores on one of busiest shopping days of the year",
+      "source": "Harwich and Manningtree Standard",
+      "published_date": "2026-12-15 17:34:57",
+      "direct_link": "https://www.harwichandmanningtreestandard.co.uk/news/26821528.lidl-keep-stores-closed-boxing-day-across-england/",
       "keyword": "new store",
       "relevance_score": 4
     },
@@ -4041,7 +4173,7 @@
     {
       "status": "Opening",
       "industry": "Books / Toys / Gaming",
-      "region": "Canada",
+      "region": "USA",
       "title": "New Bookstore, Misfits + Dreamers, Open in Lackawanna Plaza",
       "source": "Montclair Girl",
       "published_date": "2026-12-15 16:55:40",
@@ -4052,7 +4184,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "USA",
+      "region": "Canada",
       "title": "Fez Authorities Order Precautionary Temporary Closure of Upscale Licensed Restaurant After Shrimp Dish Complaint",
       "source": "Fes News Media",
       "published_date": "2026-12-15 16:45:29",
@@ -4074,7 +4206,7 @@
     {
       "status": "Opening",
       "industry": "Gyms / Fitness",
-      "region": "Canada",
+      "region": "USA",
       "title": "Town centre gym to nearly triple in size in six-figure expansion",
       "source": "Beccles & Bungay Journal",
       "published_date": "2026-12-15 16:00:00",
@@ -4096,7 +4228,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "USA",
+      "region": "Canada",
       "title": "Longtime beachside restaurant north of Boston announces closure but says to ‘stay tuned’",
       "source": "Boston.com",
       "published_date": "2026-12-15 15:07:00",
@@ -4118,7 +4250,7 @@
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Iconic Capital Region Diner Opens Second Location",
       "source": "NewsBreak: Local News & Alerts",
       "published_date": "2026-12-15 14:23:32",
@@ -4129,7 +4261,18 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
+      "title": "Popular Essex garden centre restaurant to close this weekend for two weeks",
+      "source": "Colchester Gazette",
+      "published_date": "2026-12-15 14:18:48",
+      "direct_link": "https://www.gazette-news.co.uk/news/26820311.craft-nurseries-restaurant-two-week-closure-christmas/",
+      "keyword": "permanent closure",
+      "relevance_score": 4
+    },
+    {
+      "status": "Closing",
+      "industry": "Restaurants",
+      "region": "USA",
       "title": "After nearly 60 years in business, a longtime U.S. restaurant chain permanently closes all locations following bankruptcy",
       "source": "El Cronista",
       "published_date": "2026-12-15 13:57:43",
@@ -4173,7 +4316,7 @@
     {
       "status": "Opening",
       "industry": "Jewelry & Accessories",
-      "region": "USA",
+      "region": "Canada",
       "title": "Lucira to Launch New Fine Jewellery Store in Bengaluru’s HSR Layout",
       "source": "StreetInsider",
       "published_date": "2026-12-15 12:55:38",
@@ -4184,7 +4327,7 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Ohio Tex-Mex restaurant chain closes second location in 2026",
       "source": "NewsBreak: Local News & Alerts",
       "published_date": "2026-12-15 12:46:32",
@@ -4206,23 +4349,12 @@
     {
       "status": "Opening",
       "industry": "Apparel",
-      "region": "Canada",
+      "region": "USA",
       "title": "BREAKING NEWS: Fashion retailer to open this week in Gloucester Quays",
       "source": "Punchline-Gloucester.com",
       "published_date": "2026-12-15 12:23:44",
       "direct_link": "https://www.punchline-gloucester.com/articles/aanews/revealed-fashion-retailer-hollister-to-open-at-gloucester-quays-this-week",
       "keyword": "new store",
-      "relevance_score": 4
-    },
-    {
-      "status": "Closing",
-      "industry": "Restaurants",
-      "region": "USA",
-      "title": "Campus-area Mexican restaurant closing in advance of major move",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-15 12:12:02",
-      "direct_link": "https://www.newsbreak.com/lexington-herald-leader-1592576/5071169035417-campus-area-mexican-restaurant-closing-in-advance-of-major-move",
-      "keyword": "last day",
       "relevance_score": 4
     },
     {
@@ -4237,9 +4369,20 @@
       "relevance_score": 4
     },
     {
+      "status": "Closing",
+      "industry": "Restaurants",
+      "region": "USA",
+      "title": "Campus-area Mexican restaurant closing in advance of major move",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-15 11:36:33",
+      "direct_link": "https://www.newsbreak.com/lexington-herald-leader-1592576/5071169035417-campus-area-mexican-restaurant-closing-in-advance-of-major-move",
+      "keyword": "last day",
+      "relevance_score": 4
+    },
+    {
       "status": "Opening",
       "industry": "Convenience Stores / Distributors",
-      "region": "Canada",
+      "region": "USA",
       "title": "Convenience store operator sees provinces driving 2027 growth",
       "source": "SunStar Publishing Inc.",
       "published_date": "2026-12-15 11:34:29",
@@ -4250,7 +4393,7 @@
     {
       "status": "Closing",
       "industry": "Pet Care",
-      "region": "Canada",
+      "region": "USA",
       "title": "Windham pet store faces protests, investigation after 3 puppies die",
       "source": "WGME",
       "published_date": "2026-12-15 11:34:07",
@@ -4267,6 +4410,17 @@
       "published_date": "2026-12-15 11:32:00",
       "direct_link": "https://www.lancashiretelegraph.co.uk/news/26818834.oakenhurst-farm-darwen-reopen-new-ownership/",
       "keyword": "plans to open",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Grocery",
+      "region": "USA",
+      "title": "Major Grocery Shakeup as S.A. Supermarket Delays Opening.",
+      "source": "Yahoo",
+      "published_date": "2026-12-15 11:27:51",
+      "direct_link": "https://www.yahoo.com/news/videos/major-grocery-shakeup-supermarket-delays-112751146.html",
+      "keyword": "new store",
       "relevance_score": 4
     },
     {
@@ -4321,7 +4475,7 @@
       "source": "Marshfield News-Herald",
       "published_date": "2026-12-15 10:05:00",
       "direct_link": "https://www.marshfieldnewsherald.com/story/money/2026/12/15/opening-of-new-panda-express-restaurant-in-marshfield-delayed-again/93233124007/",
-      "keyword": "under construction",
+      "keyword": "new location",
       "relevance_score": 4
     },
     {
@@ -4329,10 +4483,21 @@
       "industry": "Restaurants",
       "region": "Canada",
       "title": "South Jersey restaurant closes Moorestown location",
-      "source": "Courier-Post",
+      "source": "Burlington County Times",
       "published_date": "2026-12-15 10:03:00",
-      "direct_link": "https://www.courierpostonline.com/story/life/food/2026/12/15/cockadoodle-dans-closes-moorestown-restaurant/93180410007/",
+      "direct_link": "https://www.burlingtoncountytimes.com/story/life/food/2026/12/15/cockadoodle-dans-closes-moorestown-restaurant/93180410007/",
       "keyword": "grand opening",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Hospitality",
+      "region": "USA",
+      "title": "Black Rock Hotels Announces 900-Room Expansion",
+      "source": "https://safariindia.com/",
+      "published_date": "2026-12-15 09:37:21",
+      "direct_link": "https://safariindia.com/black-rock-hotels-900-room-expansion/",
+      "keyword": "plans to open",
       "relevance_score": 4
     },
     {
@@ -4355,6 +4520,17 @@
       "published_date": "2026-12-15 08:12:59",
       "direct_link": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029048",
       "keyword": "breaks ground",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Hospitality",
+      "region": "USA",
+      "title": "Club Med to open third resort in Morocco",
+      "source": "Travel Weekly - Home",
+      "published_date": "2026-12-15 07:49:00",
+      "direct_link": "https://travelweekly.co.uk/all-content/-club-med-to-open-third-resort-in-morocco",
+      "keyword": "plans to open",
       "relevance_score": 4
     },
     {
@@ -4447,17 +4623,6 @@
     },
     {
       "status": "Opening",
-      "industry": "Gyms / Fitness",
-      "region": "USA",
-      "title": "‘Get your sweat on!’: Popular fitness studio heating up operations with 2nd Lehigh Valley location",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-14 23:58:08",
-      "direct_link": "https://www.newsbreak.com/news/5069589296636-get-your-sweat-on-popular-fitness-studio-heating-up-operations-with-2nd-lehigh-valley-location",
-      "keyword": "coming soon",
-      "relevance_score": 4
-    },
-    {
-      "status": "Opening",
       "industry": "Hospitality",
       "region": "USA",
       "title": "Club Med to Open New Luxury Resort in Morocco in 2029",
@@ -4514,7 +4679,7 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Nashville business closures in 2026: Restaurants, shops and other places that closed this year",
       "source": "WSMV",
       "published_date": "2026-12-14 22:36:00",
@@ -4525,7 +4690,7 @@
     {
       "status": "Opening",
       "industry": "Gyms / Fitness",
-      "region": "USA",
+      "region": "Canada",
       "title": "Global gym to open first Centerville, Ohio, location",
       "source": "CoStar",
       "published_date": "2026-12-14 21:58:07",
@@ -4558,7 +4723,7 @@
     {
       "status": "Opening",
       "industry": "Furniture / Mattress",
-      "region": "Canada",
+      "region": "USA",
       "title": "Amish furniture store sets soft opening date in Lancaster County",
       "source": "ABC27",
       "published_date": "2026-12-14 21:03:28",
@@ -4569,7 +4734,7 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "KFC Closing 10 Restaurants in Florida, Illinois, Mississippi, Tennessee and Virginia by Christmas Eve",
       "source": "Traveling Lifestyle",
       "published_date": "2026-12-14 20:34:48",
@@ -4644,6 +4809,17 @@
       "relevance_score": 4
     },
     {
+      "status": "Closing",
+      "industry": "Restaurants",
+      "region": "USA",
+      "title": "88 Street Food restaurant to close",
+      "source": "Richmond Times-Dispatch",
+      "published_date": "2026-12-14 19:00:00",
+      "direct_link": "https://richmond.com/life-entertainment/local/food-drink/article_0b412c76-fc25-4364-b8d7-192e3f624bca.html",
+      "keyword": "last day",
+      "relevance_score": 4
+    },
+    {
       "status": "Opening",
       "industry": "Restaurants",
       "region": "Canada",
@@ -4712,7 +4888,7 @@
     {
       "status": "Closing",
       "industry": "Department Stores",
-      "region": "Canada",
+      "region": "USA",
       "title": "Saks Owner Lands $72M Loan for Palm Beach Gardens Department Store: Updated",
       "source": "Commercial Observer",
       "published_date": "2026-12-14 18:03:06",
@@ -4745,7 +4921,7 @@
     {
       "status": "Closing",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Quik Dog restaurant has closed, owner says",
       "source": "PressReader",
       "published_date": "2026-12-14 17:34:36",
@@ -4799,6 +4975,17 @@
     },
     {
       "status": "Opening",
+      "industry": "Gyms / Fitness",
+      "region": "USA",
+      "title": "‘Get your sweat on!’: Popular fitness studio heating up operations with 2nd Lehigh Valley location",
+      "source": "WFMZ.com",
+      "published_date": "2026-12-14 16:37:00",
+      "direct_link": "https://www.wfmz.com/features/eat-sip-shop/get-your-sweat-on-popular-fitness-studio-heating-up-operations-with-2nd-lehigh-valley-location/article_7252f438-847f-4ee0-ab8a-cefe76eb5bf0.html",
+      "keyword": "soft opening",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
       "industry": "Hospitality",
       "region": "USA",
       "title": "Hotel, grocery stores, new homes and more: 2026's top growth/development stories",
@@ -4844,7 +5031,7 @@
     {
       "status": "Opening",
       "industry": "Gyms / Fitness",
-      "region": "Canada",
+      "region": "USA",
       "title": "Status Update: Mark Wahlberg opening Municipal Gym in Irvine",
       "source": "Orange County Register",
       "published_date": "2026-12-14 16:00:36",
@@ -4998,12 +5185,34 @@
     {
       "status": "Opening",
       "industry": "Grocery",
+      "region": "USA",
+      "title": "Franklin's First Aldi Grocery Store Now Open in Wisconsin",
+      "source": "Hoodline",
+      "published_date": "2026-12-14 12:48:14",
+      "direct_link": "https://hoodline.com/2026/12/franklin-s-first-aldi-opens-with-long-checkout-lines/",
+      "keyword": "grand opening",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
+      "industry": "Grocery",
       "region": "Canada",
       "title": "8 Strict Rules WinCo Follows That Other Grocery Stores Don’t",
       "source": "NewsBreak: Local News & Alerts",
       "published_date": "2026-12-14 12:23:57",
       "direct_link": "https://www.newsbreak.com/easy-everyday-recipes-380399510/5068958295697-8-strict-rules-winco-follows-that-other-grocery-stores-don-t",
       "keyword": "new store",
+      "relevance_score": 4
+    },
+    {
+      "status": "Closing",
+      "industry": "Restaurants",
+      "region": "USA",
+      "title": "Nearly-60-year-old legendary Pennsylvania restaurant chain closes its final locations",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-14 12:22:22",
+      "direct_link": "https://www.newsbreak.com/the-coconut-mama-317784482/5068936916366-nearly-60-year-old-legendary-pennsylvania-restaurant-chain-closes-its-final-locations",
+      "keyword": "permanent closure",
       "relevance_score": 4
     },
     {
@@ -5036,13 +5245,13 @@
       "source": "Mass Market Retailers",
       "published_date": "2026-12-14 12:00:31",
       "direct_link": "https://massmarketretailers.com/t-t-supermarket-opens-first-southern-california-store-plans-los-angeles-expansion/",
-      "keyword": "now open",
+      "keyword": "grand opening",
       "relevance_score": 4
     },
     {
       "status": "Opening",
       "industry": "Restaurants",
-      "region": "Canada",
+      "region": "USA",
       "title": "Texas Roadhouse rival set to open massive new 12,000sq-ft restaurant under $3.1m expansion plans",
       "source": "The Sun",
       "published_date": "2026-12-14 11:52:48",
@@ -5085,6 +5294,17 @@
     },
     {
       "status": "Opening",
+      "industry": "Grocery",
+      "region": "USA",
+      "title": "The Grocery Store Wars Are Heating Up in Texas!",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-14 10:44:44",
+      "direct_link": "https://www.newsbreak.com/good-time-oldies-107-5-520852/5068805415133-the-grocery-store-wars-are-heating-up-in-texas",
+      "keyword": "new store",
+      "relevance_score": 4
+    },
+    {
+      "status": "Opening",
       "industry": "Restaurants",
       "region": "USA",
       "title": "These popular Central Jersey restaurants closed for good in 2026",
@@ -5092,17 +5312,6 @@
       "published_date": "2026-12-14 10:00:58",
       "direct_link": "https://www.yahoo.com/lifestyle/food-drink/articles/popular-central-jersey-restaurants-closed-100058276.html",
       "keyword": "plans to open",
-      "relevance_score": 4
-    },
-    {
-      "status": "Opening",
-      "industry": "Grocery",
-      "region": "USA",
-      "title": "The Grocery Store Wars Are Heating Up in Texas!",
-      "source": "101.5 KNUE",
-      "published_date": "2026-12-14 09:52:57",
-      "direct_link": "https://knue.com/texas-grocery-stores-new-locations-expansion-2027/",
-      "keyword": "new store",
       "relevance_score": 4
     },
     {
@@ -7406,17 +7615,6 @@
     },
     {
       "status": "Opening",
-      "industry": "Hospitality",
-      "region": "USA",
-      "title": "Black Rock Hotels Announces 900-Room Expansion",
-      "source": "https://safariindia.com/",
-      "published_date": "2026-12-10 08:37:41",
-      "direct_link": "https://safariindia.com/black-rock-hotels-900-room-expansion/",
-      "keyword": "plans to open",
-      "relevance_score": 4
-    },
-    {
-      "status": "Opening",
       "industry": "Movie Theatres",
       "region": "USA",
       "title": "Open for Business / Closing Watch: Look Dine-In Cinemas Set to Reopen Former iPic Theater at One Colorado in Old Pasadena on Dec. 10",
@@ -8428,14 +8626,69 @@
       "relevance_score": 4
     },
     {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Streetsboro site is latest to close for shrinking Ruby Tuesday chain",
+      "source": "Record-Courier",
+      "published_date": "2026-12-16 11:06:00",
+      "direct_link": "https://www.record-courier.com/story/news/local/2026/12/16/goodbye-ruby-tuesday-streetsboro-loses-another-restaurant/93244105007/",
+      "keyword": "chapter 11",
+      "relevance_score": 2
+    },
+    {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Old Navy and Gap Closing Three Philadelphia Stores in January, Including Chestnut Street Flagship",
+      "source": "Traveling Lifestyle",
+      "published_date": "2026-12-16 10:20:35",
+      "direct_link": "https://www.travelinglifestyle.net/old-navy-and-gap-closing-three-philadelphia-stores-in-january-including-chestnut-street-flagship-whats-behind-the-closures/",
+      "keyword": "store closing",
+      "relevance_score": 2
+    },
+    {
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
-      "title": "A TASTE of Chickenjoy and Jolly Spaghetti is now closer to home for more Filipinos in the country's southernmost frontier.\n\nFULL STORY: https://www.sunstar.com.ph/davao/jollibee-opens-historic-1400th-store-in-tawi-tawi\n\n#AllYouNeedToKnow",
-      "source": "Facebook",
-      "published_date": "2026-12-16 04:38:50",
-      "direct_link": "https://www.facebook.com/sunstardavaonews/photos/a-taste-of-chickenjoy-and-jolly-spaghetti-is-now-closer-to-home-for-more-filipin/1665237705644438/",
-      "keyword": "coming soon",
+      "title": "Prudential Club adding tapas bar to upscale liquor store, patio garden",
+      "source": "The Florida Times-Union",
+      "published_date": "2026-12-16 10:17:56",
+      "direct_link": "https://www.jacksonville.com/story/entertainment/dining/2026/12/16/prudential-club-adding-tapas-menu-high-end-indoor-lounge/93165315007/",
+      "keyword": "under construction",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Philly Pretzel Factory ready to open at this spot in Monmouth County",
+      "source": "Asbury Park Press",
+      "published_date": "2026-12-16 10:15:00",
+      "direct_link": "https://www.app.com/story/money/business/main-street/whats-going-there/2026/12/16/philly-pretzel-factory-sea-girt-mall-plaza-wall/93244141007/",
+      "keyword": "new store",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Barberry at Sítio El Tropicano Announces Dec. 18 Opening Date",
+      "source": "Whatnow",
+      "published_date": "2026-12-16 10:09:08",
+      "direct_link": "https://whatnow.com/san-antonio/restaurants/barberry-at-sitio-el-tropicano-announces-dec-18-opening-date/",
+      "keyword": "breaks ground",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "Tesco worker dies in town centre store as Christmas shoppers left horrified",
+      "source": "The Sun",
+      "published_date": "2026-12-16 08:56:00",
+      "direct_link": "https://www.thesun.co.uk/news/41407282/tesco-worker-dies-shoppers-horrified/",
+      "keyword": "now open",
       "relevance_score": 2
     },
     {
@@ -8444,7 +8697,7 @@
       "region": "USA",
       "title": "Iconic cruise company to shut down after 41 years",
       "source": "TheStreet",
-      "published_date": "2026-12-16 04:25:00",
+      "published_date": "2026-12-16 07:27:20",
       "direct_link": "https://www.thestreet.com/travel/iconic-cruise-company-to-shut-down-after-41-years",
       "keyword": "chapter 11",
       "relevance_score": 2
@@ -8452,7 +8705,40 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "Bricks & Minifigs opens up new location in Santa Maria",
+      "source": "KSBY News",
+      "published_date": "2026-12-16 05:39:40",
+      "direct_link": "https://www.ksby.com/santa-maria/bricks-minifigs-opens-up-new-location-in-santa-maria",
+      "keyword": "new store",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
       "region": "USA",
+      "title": "LOOK: H-E-B opens first Denton store at Robson Ranch",
+      "source": "Community Impact Newspaper",
+      "published_date": "2026-12-16 05:16:00",
+      "direct_link": "https://communityimpact.com/denton/business/look-h-e-b-opens-first-denton-store-at-robson-ranch/",
+      "keyword": "ribbon cutting",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "A TASTE of Chickenjoy and Jolly Spaghetti is now closer to home for more Filipinos in the country's southernmost frontier.\n\nFULL STORY: https://www.sunstar.com.ph/davao/jollibee-opens-historic-1400th-store-in-tawi-tawi\n\n#AllYouNeedToKnow",
+      "source": "Facebook",
+      "published_date": "2026-12-16 04:38:50",
+      "direct_link": "https://www.facebook.com/sunstardavaonews/posts/a-taste-of-chickenjoy-and-jolly-spaghetti-is-now-closer-to-home-for-more-filipin/1665237745644434/",
+      "keyword": "coming soon",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
       "title": "Award-winning sushi spot to close after 14 years on Texas' Rodeo Drive",
       "source": "MySA",
       "published_date": "2026-12-16 04:10:51",
@@ -8472,14 +8758,36 @@
       "relevance_score": 2
     },
     {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "🌟 Who's open for Christmas dinner?",
+      "source": "Leesburg Daily Commercial",
+      "published_date": "2026-12-16 03:41:00",
+      "direct_link": "https://www.dailycommercial.com/story/entertainment/dining/2026/12/15/whos-open-for-christmas-dinner/93250874007/",
+      "keyword": "grand opening",
+      "relevance_score": 2
+    },
+    {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "JJ Peterka's goal in closing seconds of OT lifts Bruins past Panthers, 4-3",
       "source": "Bluefield Daily Telegraph",
       "published_date": "2026-12-16 03:27:18",
       "direct_link": "https://www.bdtonline.com/sports/national_sports/jj-peterkas-goal-in-closing-seconds-of-ot-lifts-bruins-past-panthers-4-3/article_b62f529e-7c3f-5a4c-8793-1e12f505f821.html",
       "keyword": "store closing",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "Dave & Buster's sharply slows US expansion as sales decline",
+      "source": "CoStar",
+      "published_date": "2026-12-16 03:20:57",
+      "direct_link": "https://www.costar.com/article/642535221/dave-busters-sharply-slows-us-expansion-as-sales-decline",
+      "keyword": "plans to open",
       "relevance_score": 2
     },
     {
@@ -8510,7 +8818,7 @@
       "region": "USA",
       "title": "ShopRite Signs Lease for Vacant Lindenhurst Waldbaum's, Eyes 2028 Opening",
       "source": "Hoodline",
-      "published_date": "2026-12-16 02:48:45",
+      "published_date": "2026-12-16 02:51:21",
       "direct_link": "https://hoodline.com/2026/12/shoprite-signs-lease-for-vacant-lindenhurst-waldbaum-s-eyes-2028-opening/",
       "keyword": "lease signed",
       "relevance_score": 2
@@ -8540,12 +8848,23 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Baldinucci Pizza Romana reopens West Lake Hills location",
       "source": "Community Impact Newspaper",
       "published_date": "2026-12-16 02:15:00",
       "direct_link": "https://communityimpact.com/lake-travis-westlake/dining/baldinucci-pizza-romana-reopens-west-lake-hills-location/",
       "keyword": "now open",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Slammie Sammies Plans Second Toronto Location at The Monarch Tavern",
+      "source": "Whatnow",
+      "published_date": "2026-12-16 01:54:13",
+      "direct_link": "https://whatnow.com/toronto/restaurants/slammie-sammies-plans-second-toronto-location-at-the-monarch-tavern/",
+      "keyword": "new location",
       "relevance_score": 2
     },
     {
@@ -8563,17 +8882,6 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
-      "title": "🌟 Who's open for Christmas dinner?",
-      "source": "Leesburg Daily Commercial",
-      "published_date": "2026-12-16 01:41:00",
-      "direct_link": "https://www.dailycommercial.com/story/entertainment/dining/2026/12/15/whos-open-for-christmas-dinner/93250874007/",
-      "keyword": "grand opening",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
       "title": "Robinsons' Southstar Drug launches beauty-focused store format",
       "source": "Retail Asia",
       "published_date": "2026-12-16 01:40:49",
@@ -8584,7 +8892,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Outdoor retail giant closes state’s last Cabela’s store next month",
       "source": "Yahoo Finance",
       "published_date": "2026-12-16 01:37:00",
@@ -8640,6 +8948,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "Canada",
+      "title": "Snooze Eatery Opens 10th Location in Queen Creek",
+      "source": "Arizona Foothills Magazine",
+      "published_date": "2026-12-16 00:20:56",
+      "direct_link": "https://www.arizonafoothillsmagazine.com/taste/grand-opening/snooze-eatery-opens-10th-location-in-queen-creek",
+      "keyword": "grand opening",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Maui Fish House Preparing to Open Third Arizona Location Soon",
       "source": "Whatnow",
       "published_date": "2026-12-16 00:20:18",
@@ -8672,7 +8991,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Wawa opening new location in Alexandria Dec. 16",
       "source": "Cincinnati Enquirer",
       "published_date": "2026-12-16 00:01:00",
@@ -8695,17 +9014,6 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
-      "title": "LOOK: H-E-B opens first Denton store at Robson Ranch",
-      "source": "Community Impact Newspaper",
-      "published_date": "2026-12-15 23:17:36",
-      "direct_link": "https://communityimpact.com/denton/business/look-h-e-b-opens-first-denton-store-at-robson-ranch/",
-      "keyword": "grand opening",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
       "title": "De’Maria Pizza closed ‘until further notice’",
       "source": "New Britain Herald",
       "published_date": "2026-12-15 23:00:00",
@@ -8717,6 +9025,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Sex Pistols’ graffiti-covered flat to open as ‘fully operational’ artists’ space",
+      "source": "Hampshire Chronicle",
+      "published_date": "2026-12-15 22:41:57",
+      "direct_link": "https://www.hampshirechronicle.co.uk/leisure/national/26821827.sex-pistols-graffiti-covered-flat-open-fully-operational-artists-space/",
+      "keyword": "plans to open",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
       "title": "Endless Sushi By AJ Opening in Mahwah",
       "source": "Business Debut",
       "published_date": "2026-12-15 22:26:33",
@@ -8820,17 +9139,28 @@
       "source": "The Business Journals",
       "published_date": "2026-12-15 21:05:00",
       "direct_link": "https://www.bizjournals.com/columbus/news/2026/12/15/mezcla-owner-new-cocktail-bar-italian-village.html",
-      "keyword": "now open",
+      "keyword": "coming soon",
       "relevance_score": 2
     },
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "ASH Homestore S.R.L. Opens Ashley Store in Jarabacoa",
       "source": "Furniture World Magazine",
       "published_date": "2026-12-15 20:33:05",
       "direct_link": "https://www.furninfo.com/furniture-industry-news/26643",
+      "keyword": "grand opening",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "XB Mall Velachery Opening on December 12, 2026",
+      "source": "LiveChennai",
+      "published_date": "2026-12-15 20:28:08",
+      "direct_link": "https://www.livechennai.com/detailnews.asp?catid=132&newsid=85351",
       "keyword": "grand opening",
       "relevance_score": 2
     },
@@ -8860,6 +9190,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Downtown hotel's holiday speakeasy open for one more pre-Christmas weekend",
+      "source": "The Business Journals",
+      "published_date": "2026-12-15 19:53:00",
+      "direct_link": "https://www.bizjournals.com/columbus/news/2026/12/15/mistletoe-lounge-renaissance-columbus-downtown.html",
+      "keyword": "now open",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "The Double Veil Bookshop celebrates ribbon-cutting at new location",
       "source": "sentinel-echo.com",
       "published_date": "2026-12-15 19:51:00",
@@ -8881,23 +9222,12 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "After downtown Sarasota closure, familiar deli name returns",
       "source": "Sarasota Herald-Tribune",
       "published_date": "2026-12-15 19:36:00",
       "direct_link": "https://www.heraldtribune.com/picture-gallery/entertainment/dining/2026/12/15/sarasota-wolfies-rascal-house-downtown-closure-new-sandwich-shop/93246153007/",
       "keyword": "permanent closure",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Dave & Buster's sharply slows US expansion as sales decline",
-      "source": "CoStar",
-      "published_date": "2026-12-15 19:33:22",
-      "direct_link": "https://www.costar.com/article/642535221/dave-busters-sharply-slows-us-expansion-as-sales-decline",
-      "keyword": "plans to open",
       "relevance_score": 2
     },
     {
@@ -8914,7 +9244,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Beloved NYC shop founded by firefighter who died on 9/11 shutting down after 40 years",
       "source": "New York Post",
       "published_date": "2026-12-15 19:17:00",
@@ -8925,7 +9255,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Jacksons Food Stores Launches 12-Day Christmas Promotion",
       "source": "CStore Decisions",
       "published_date": "2026-12-15 19:14:53",
@@ -8936,7 +9266,18 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
+      "title": "Fabletics Eyes New Retail Location in Allen",
+      "source": "Whatnow",
+      "published_date": "2026-12-15 19:09:03",
+      "direct_link": "https://whatnow.com/dallas/retail/fabletics-eyes-new-retail-location-in-allen/",
+      "keyword": "new store",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
       "title": "Cantabil opens 10th store in Kashmir at Soura",
       "source": "Greater Kashmir",
       "published_date": "2026-12-15 19:08:46",
@@ -8958,7 +9299,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Coffee Bean & Tea Leaf plans 10 to 16 New Mexico locations after 13-year franchise wait",
       "source": "The Business Journals",
       "published_date": "2026-12-15 19:00:00",
@@ -9024,7 +9365,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Moonies, a New Sourdough Bagel Shop, to Open in Chinatown Monday, December 21",
       "source": "Scout Magazine",
       "published_date": "2026-12-15 18:19:48",
@@ -9103,9 +9444,9 @@
       "industry": "Specialty / Other",
       "region": "USA",
       "title": "Taco Maker opens first Cayey location",
-      "source": "Howl.Link",
+      "source": "WJournalpr",
       "published_date": "2026-12-15 17:45:00",
-      "direct_link": "https://t.co/cMvHgCsAKh",
+      "direct_link": "https://www.wjournalpr.com/lifestyle/food/taco-maker-opens-first-cayey-location/article_661f6fb9-31c5-494e-b82f-d4068748b07a.html",
       "keyword": "ribbon cutting",
       "relevance_score": 2
     },
@@ -9156,7 +9497,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "New North Valley apartments open today after yearlong construction",
       "source": "The Business Journals",
       "published_date": "2026-12-15 16:54:00",
@@ -9179,6 +9520,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
+      "title": "Best Buy plans Milford store in former Wren Kitchens space",
+      "source": "Howl.Link",
+      "published_date": "2026-12-15 16:37:33",
+      "direct_link": "https://t.co/riC8xk01Ia",
+      "keyword": "new store",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Rihanna’s Savage X Fenty Eyes $325K Expansion In Texas",
       "source": "Hip-Hop Wired",
       "published_date": "2026-12-15 16:30:46",
@@ -9189,7 +9541,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Dairy Queen Closes 48 Locations in 4 States (Is Yours One?)",
       "source": "AOL.com",
       "published_date": "2026-12-15 16:30:00",
@@ -9200,7 +9552,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Mountaineer Grille in Bridgeport announces it will close for good",
       "source": "WDTV 5",
       "published_date": "2026-12-15 16:19:00",
@@ -9211,7 +9563,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Texas Roadhouse opening in February off I-94 in Hudson",
       "source": "NewsBreak: Local News & Alerts",
       "published_date": "2026-12-15 16:16:52",
@@ -9233,34 +9585,12 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "XB Mall Velachery Opening on December 12, 2026",
-      "source": "LiveChennai",
-      "published_date": "2026-12-15 15:44:36",
-      "direct_link": "https://www.livechennai.com/detailnews.asp?catid=106&newsid=85350&nav=n",
-      "keyword": "grand opening",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Lidl welcomes planning go-ahead for new Roscommon store",
       "source": "roscommonherald.ie",
       "published_date": "2026-12-15 15:20:46",
       "direct_link": "https://www.roscommonherald.ie/news/lidl-welcomes-planning-go-ahead-for-new-roscommon-store_arid-20335259.html",
       "keyword": "new store",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "Canada",
-      "title": "Freddy’s opens in former Steak ’n Shake location in Cape Girardeau",
-      "source": "KBSI Fox 23 Cape Girardeau News | Paducah News",
-      "published_date": "2026-12-15 15:19:57",
-      "direct_link": "https://www.kbsi23.com/news/freddys-opens-in-former-steak-n-shake-location-in-cape-girardeau/",
-      "keyword": "grand opening",
       "relevance_score": 2
     },
     {
@@ -9289,6 +9619,17 @@
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "Canada",
+      "title": "Freddy’s opens in former Steak ’n Shake location in Cape Girardeau",
+      "source": "KBSI Fox 23 Cape Girardeau News | Paducah News",
+      "published_date": "2026-12-15 15:03:26",
+      "direct_link": "https://www.kbsi23.com/news/freddys-opens-in-former-steak-n-shake-location-in-cape-girardeau/",
+      "keyword": "grand opening",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Pa’La team plans massive new Valley location. Here’s where and what to know",
       "source": "Phoenix New Times",
       "published_date": "2026-12-15 15:00:00",
@@ -9299,10 +9640,10 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Swig is coming to N.C., with a location in Fayetteville",
       "source": "Greater Fayetteville Business Journal",
-      "published_date": "2026-12-15 14:49:53",
+      "published_date": "2026-12-15 14:58:48",
       "direct_link": "https://bizfayetteville.com/restaurants/2026/12/15/swig-is-coming-to-n-c-with-a-location-in-fayetteville/6169",
       "keyword": "build out",
       "relevance_score": 2
@@ -9332,7 +9673,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "INNO hopes to offset a decline in sales by opening on Sundays",
       "source": "RetailDetail EU",
       "published_date": "2026-12-15 14:35:23",
@@ -9343,7 +9684,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "HONA Opens Meal Kit + Ready-to-Eat Store in Ilsan",
       "source": "Food & Beverage Magazine",
       "published_date": "2026-12-15 14:34:28",
@@ -9359,7 +9700,7 @@
       "source": "Connacht Tribune",
       "published_date": "2026-12-15 14:12:00",
       "direct_link": "https://www.connachttribune.ie/news/galway-shop-closing-9507731",
-      "keyword": "shutters",
+      "keyword": "permanent closure",
       "relevance_score": 2
     },
     {
@@ -9418,17 +9759,6 @@
       "relevance_score": 2
     },
     {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Best Buy plans Milford store in former Wren Kitchens space",
-      "source": "New Haven Register",
-      "published_date": "2026-12-15 12:26:33",
-      "direct_link": "https://www.nhregister.com/business/article/best-buy-milford-ct-22580662.php?taid=6b211b5f510f8700010b28f5",
-      "keyword": "new store",
-      "relevance_score": 2
-    },
-    {
       "status": "Closing",
       "industry": "Specialty / Other",
       "region": "USA",
@@ -9442,7 +9772,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "High Five Sports Academy opens Georgetown, Indiana location",
       "source": "The Business Journals",
       "published_date": "2026-12-15 12:07:00",
@@ -9475,7 +9805,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "New Hope Mills fabric store aims to fill gap left by Joann closure",
       "source": "Greensboro News and Record",
       "published_date": "2026-12-15 11:33:47",
@@ -9486,7 +9816,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Iconic 98-year-old California seafood institution closes both locations",
       "source": "NewsBreak: Local News & Alerts",
       "published_date": "2026-12-15 11:28:39",
@@ -9530,7 +9860,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "A Few Locations Remain",
       "source": "FinanceBuzz",
       "published_date": "2026-12-15 10:57:11",
@@ -9563,7 +9893,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Egg Club Expands Toronto Footprint with New Yonge and Eglinton Location",
       "source": "Whatnow",
       "published_date": "2026-12-15 10:17:44",
@@ -9616,6 +9946,17 @@
       "relevance_score": 2
     },
     {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Popular Portland bakery and cafe to close in January 2027",
+      "source": "KATU",
+      "published_date": "2026-12-15 09:54:32",
+      "direct_link": "https://katu.com/newsletter-daily/popular-portland-bakery-and-cafe-to-close-in-january-2027-business-economy-customers-local-community-patronage-money",
+      "keyword": "last day",
+      "relevance_score": 2
+    },
+    {
       "status": "Opening",
       "industry": "Specialty / Other",
       "region": "USA",
@@ -9649,17 +9990,6 @@
       "relevance_score": 2
     },
     {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "Canada",
-      "title": "Club Med to open third resort in Morocco",
-      "source": "Travel Weekly - Home",
-      "published_date": "2026-12-15 07:49:00",
-      "direct_link": "https://travelweekly.co.uk/news/-club-med-to-open-third-resort-in-morocco",
-      "keyword": "plans to open",
-      "relevance_score": 2
-    },
-    {
       "status": "Closing",
       "industry": "Specialty / Other",
       "region": "USA",
@@ -9684,7 +10014,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Jollibee opens historic 1,400th store in Tawi-Tawi",
       "source": "SunStar Publishing Inc.",
       "published_date": "2026-12-15 07:30:43",
@@ -9693,20 +10023,9 @@
       "relevance_score": 2
     },
     {
-      "status": "Closing",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Popular Portland bakery and cafe to close in January 2027",
-      "source": "KATU",
-      "published_date": "2026-12-15 07:23:29",
-      "direct_link": "https://katu.com/news/local/popular-portland-bakery-and-cafe-to-close-in-january-2027-business-economy-customers-local-community-patronage-money",
-      "keyword": "last day",
-      "relevance_score": 2
-    },
-    {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Culver’s Is Coming to Pennsylvania! Here’s Where the First Location Will Open",
       "source": "94.5 PST",
       "published_date": "2026-12-15 06:31:28",
@@ -9717,12 +10036,12 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Traders Uijeongbu Store Draws 100,000 Visitors in First Four Days... Out-of-Area Customers Account for 44.1% of Sales",
       "source": "아시아경제",
       "published_date": "2026-12-15 06:11:42",
       "direct_link": "https://www.asiae.co.kr/en/article/2026121515031682254",
-      "keyword": "grand opening",
+      "keyword": "new store",
       "relevance_score": 2
     },
     {
@@ -9734,17 +10053,6 @@
       "published_date": "2026-12-15 06:04:57",
       "direct_link": "https://www.costar.com/article/997293645/david-jones-bidder-questions-viability-of-19-store-rescue-plan",
       "keyword": "new location",
-      "relevance_score": 2
-    },
-    {
-      "status": "Closing",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Toronto bar and grill known as the neighbourhood's 'living room' closing permanently",
-      "source": "blogTO",
-      "published_date": "2026-12-15 05:59:58",
-      "direct_link": "https://www.blogto.com/eat_drink/2026/12/axis-bar-grill-toronto-closing/",
-      "keyword": "everything must go",
       "relevance_score": 2
     },
     {
@@ -9781,9 +10089,20 @@
       "relevance_score": 2
     },
     {
-      "status": "Opening",
+      "status": "Closing",
       "industry": "Specialty / Other",
       "region": "Canada",
+      "title": "Toronto bar and grill known as the neighbourhood's 'living room' closing permanently",
+      "source": "blogTO",
+      "published_date": "2026-12-15 05:12:29",
+      "direct_link": "https://www.blogto.com/eat_drink/2026/12/axis-bar-grill-toronto-closing/",
+      "keyword": "everything must go",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
       "title": "Hanwha Galleria's James Perse Expands to Lotte With New Busan Store",
       "source": "파이낸셜뉴스",
       "published_date": "2026-12-15 05:12:17",
@@ -9794,11 +10113,22 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "Burger Index Raises $4 Million Seed Led By Vision Ventures To Expand Food Data Platform To 53 Countries",
+      "source": "Pulse 2.0",
+      "published_date": "2026-12-15 04:55:08",
+      "direct_link": "https://pulse2.com/burger-index-raises-4-million-seed-led-by-vision-ventures-to-expand-food-data-platform-to-53-countries/",
+      "keyword": "expanding to",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
       "region": "USA",
       "title": "7-Eleven Taiwan plans 10th unmanned store",
       "source": "Taiwan News",
       "published_date": "2026-12-15 03:54:00",
-      "direct_link": "https://www.taiwannews.com.tw/en/news/6488783",
+      "direct_link": "https://www.taiwannews.com.tw/news/6488783",
       "keyword": "plans to open",
       "relevance_score": 2
     },
@@ -9827,7 +10157,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Is Walibi Belgium Open to the Public on Dec. 27?",
       "source": "https://deeparrival.com/",
       "published_date": "2026-12-15 03:42:05",
@@ -9849,7 +10179,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Warming center to be opened at Lancaster church",
       "source": "Yahoo",
       "published_date": "2026-12-15 03:13:00",
@@ -9904,7 +10234,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Guzman y Gomez (ASX:GYG): ASX 200 Burrito Chain Keeps Expanding Its Network",
       "source": "Kalkine Media",
       "published_date": "2026-12-15 00:40:00",
@@ -9917,9 +10247,9 @@
       "industry": "Specialty / Other",
       "region": "USA",
       "title": "Author Jenniver Stafford Announces Partnership With Soulful Pages Book Café, Expanding the Reach of Her My Buddy Trilogy",
-      "source": "Kitsap Sun",
-      "published_date": "2026-12-15 00:25:06",
-      "direct_link": "https://www.kitsapsun.com/press-release/story/836831/author-jenniver-stafford-announces-partnership-with-soulful-pages-book-cafe-expanding-the-reach-of-her-my-buddy-trilogy/",
+      "source": "Wicked Local",
+      "published_date": "2026-12-15 00:31:04",
+      "direct_link": "https://www.wickedlocal.com/press-release/story/202900/author-jenniver-stafford-announces-partnership-with-soulful-pages-book-cafe-expanding-the-reach-of-her-my-buddy-trilogy/",
       "keyword": "plans to open",
       "relevance_score": 2
     },
@@ -9948,7 +10278,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Korean Spot Just Opened Where a 10-Year Richmond Vietnamese Spot Used to Be",
       "source": "Noms Magazine",
       "published_date": "2026-12-14 23:45:00",
@@ -9970,7 +10300,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "M&S Expands Gujarat Retail Presence with New Surat Store",
       "source": "Indian Retailer",
       "published_date": "2026-12-14 23:32:45",
@@ -10025,7 +10355,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Here's a list of Middle Tennessee businesses that have closed in 2026",
       "source": "WSMV",
       "published_date": "2026-12-14 22:04:00",
@@ -10058,7 +10388,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Dog grooming concept adds another southern Denton County location",
       "source": "Cross Timbers Gazette",
       "published_date": "2026-12-14 21:45:15",
@@ -10102,12 +10432,23 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Living Spaces opens 2nd Sacramento-area store",
       "source": "Furniture Today",
       "published_date": "2026-12-14 21:17:08",
       "direct_link": "https://www.furnituretoday.com/furniture-retailer/living-spaces-opens-2nd-sacramento-area-store/",
       "keyword": "grand opening",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Spar to play daily calming meditation in stores to beating festive stress",
+      "source": "Convenience Store",
+      "published_date": "2026-12-14 21:13:14",
+      "direct_link": "https://www.conveniencestore.co.uk/stores/spar-to-play-daily-calming-meditation-in-stores-to-beating-festive-stress/726904.article",
+      "keyword": "new store",
       "relevance_score": 2
     },
     {
@@ -10212,7 +10553,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Love’s Marks 61 New or Remodeled Locations in 2026",
       "source": "CStore Decisions",
       "published_date": "2026-12-14 19:18:33",
@@ -10221,9 +10562,20 @@
       "relevance_score": 2
     },
     {
+      "status": "Closing",
+      "industry": "Specialty / Other",
+      "region": "USA",
+      "title": "Upscale comfort food purveyor BrickTop’s opening 2 new locations in Florida",
+      "source": "NewsBreak: Local News & Alerts",
+      "published_date": "2026-12-14 19:13:54",
+      "direct_link": "https://www.newsbreak.com/the-coconut-mama-317784482/5069634068133-upscale-comfort-food-purveyor-bricktop-s-opening-2-new-locations-in-florida",
+      "keyword": "permanent closure",
+      "relevance_score": 2
+    },
+    {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Urban Outfitters to relocate Free People's Rittenhouse Square store",
       "source": "The Business Journals",
       "published_date": "2026-12-14 19:01:00",
@@ -10245,7 +10597,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Tri-Cities’ Pet Supplies Plus closed. Another store offers to honor credits",
       "source": "Tri-City Herald",
       "published_date": "2026-12-14 18:52:05",
@@ -10279,17 +10631,6 @@
       "status": "Closing",
       "industry": "Specialty / Other",
       "region": "USA",
-      "title": "Upscale comfort food purveyor BrickTop’s opening 2 new locations in Florida",
-      "source": "NewsBreak: Local News & Alerts",
-      "published_date": "2026-12-14 18:26:54",
-      "direct_link": "https://www.newsbreak.com/the-coconut-mama-317784482/5069634068133-upscale-comfort-food-purveyor-bricktop-s-opening-2-new-locations-in-florida",
-      "keyword": "chapter 11",
-      "relevance_score": 2
-    },
-    {
-      "status": "Closing",
-      "industry": "Specialty / Other",
-      "region": "Canada",
       "title": "$85.5 billion discount retailer closes stores across the U.S.",
       "source": "TheStreet",
       "published_date": "2026-12-14 18:23:00",
@@ -10311,7 +10652,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "100 Jack In The Box Locations At Risk Of Closure Following Weak Sales",
       "source": "AOL.com",
       "published_date": "2026-12-14 18:02:04",
@@ -10322,7 +10663,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "The Tides in Nahant Is Closing",
       "source": "Boston Restaurant Talk",
       "published_date": "2026-12-14 18:00:00",
@@ -10333,7 +10674,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Wawa To Open New Selma Store December 18",
       "source": "JoCo Report",
       "published_date": "2026-12-14 17:40:00",
@@ -10377,7 +10718,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "5th Cork Chemist Warehouse outlet opens in shopping centre",
       "source": "Cork Beo",
       "published_date": "2026-12-14 17:26:17",
@@ -10405,6 +10746,17 @@
       "published_date": "2026-12-14 17:11:34",
       "direct_link": "https://www.newsbreak.com/the-state-1592583/5069305768271-this-store-known-for-chicken-breakfast-has-opened-a-new-columbia-area-location",
       "keyword": "plans to open",
+      "relevance_score": 2
+    },
+    {
+      "status": "Opening",
+      "industry": "Specialty / Other",
+      "region": "Canada",
+      "title": "Bin 141 owners expanding with Mina Social",
+      "source": "EV Grieve",
+      "published_date": "2026-12-14 17:04:56",
+      "direct_link": "https://evgrieve.com/2026/12/bin-141-owners-expanding-with-mina.html",
+      "keyword": "expanding to",
       "relevance_score": 2
     },
     {
@@ -10509,7 +10861,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "A Dallas Cocktail Bar Is Closing on New Year’s Eve After 16 Years",
       "source": "Whatnow",
       "published_date": "2026-12-14 15:25:11",
@@ -10564,7 +10916,7 @@
     {
       "status": "Opening",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Kura Revolving Sushi Bar Plans Omaha Location for Summer 2027",
       "source": "Omaha World-Herald",
       "published_date": "2026-12-14 14:13:52",
@@ -10630,7 +10982,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "Canada",
+      "region": "USA",
       "title": "Longtime Pittsburgh Dry Cleaning Business Closing",
       "source": "Patch",
       "published_date": "2026-12-14 13:42:47",
@@ -10718,7 +11070,7 @@
     {
       "status": "Closing",
       "industry": "Specialty / Other",
-      "region": "USA",
+      "region": "Canada",
       "title": "Say goodbye: Major grocer is closing 60 stores in 18 states for 2026",
       "source": "Cleveland.com",
       "published_date": "2026-12-14 11:00:00",
@@ -10735,17 +11087,6 @@
       "published_date": "2026-12-14 11:00:00",
       "direct_link": "https://www.lehighvalleylive.com/news/2026/12/5-major-us-chains-had-some-of-the-most-store-closures-in-2026.html",
       "keyword": "bankruptcy",
-      "relevance_score": 2
-    },
-    {
-      "status": "Opening",
-      "industry": "Specialty / Other",
-      "region": "USA",
-      "title": "Bin 141 owners expanding with Mina Social",
-      "source": "EV Grieve",
-      "published_date": "2026-12-14 10:30:00",
-      "direct_link": "https://evgrieve.com/2026/12/bin-141-owners-expanding-with-mina.html?m=0",
-      "keyword": "expanding to",
       "relevance_score": 2
     },
     {
